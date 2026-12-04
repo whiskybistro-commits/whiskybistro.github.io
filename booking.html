@@ -1248,7 +1248,7 @@
           showCustomAlert('alert_cutoff');
           return;
         }
-        if (currentBookedTables.length >= 65) {
+        if (currentBookedTables.length >= 104) {
           showCustomAlert('alert_full_queue', null, 'alert_title_warning', 'warning');
           return;
         }
@@ -1680,7 +1680,7 @@
 
         const latestBooked = await fetchBookedTables(date);
         
-        if (latestBooked.length >= 65) {
+        if (latestBooked.length >= 104) {
           showCustomAlert('alert_full_queue', null, 'alert_title_warning', 'warning');
           currentBookedTables = latestBooked;
           renderTables(latestBooked);
