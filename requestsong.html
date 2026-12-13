@@ -621,13 +621,13 @@
                  placeholder="ระบุชื่อศิลปินหรือวงดนตรี">
         </div>
 
-        <!-- ลิงก์ YouTube -->
+        <!-- ลิงก์ YouTube (ใช้ type="text" เพื่อรองรับการวางข้อความติดมาตอนแชร์จากแอป) -->
         <div class="form-group">
           <label class="form-label" for="youtube-link">
             <span class="lang-text" data-th="ลิงก์ YouTube" data-en="YouTube Link" data-ja="YouTubeリンク">ลิงก์ YouTube</span>
             <span class="optional-tag lang-text" data-th="(ถ้ามี)" data-en="(Optional)" data-ja="(任意)">(ถ้ามี)</span>
           </label>
-          <input type="url" id="youtube-link" class="form-input"
+          <input type="text" id="youtube-link" class="form-input" inputmode="url"
                  data-ph-th="https://youtu.be/... หรือ https://www.youtube.com/..."
                  data-ph-en="https://youtu.be/... or https://www.youtube.com/..."
                  data-ph-ja="https://youtu.be/... または https://www.youtube.com/..."
@@ -643,7 +643,6 @@
 
           <!-- ภาพ QR Code รับ Tips ของร้าน -->
           <div class="qr-tip-container">
-            <!-- เปลี่ยน URL รูป QR Code รับทิปส์ของทางร้านตรง src และใน onclick -->
             <img id="shop-qr-img"
                  class="qr-tip-img"
                  src="https://drive.google.com/thumbnail?id=1kQK1hVMq7VSus1oaAMeptBsvoCNStHs7&sz=w800"
@@ -661,7 +660,7 @@
               <span class="lang-text" data-th="จำนวน Tips ที่โอน (บาท)" data-en="Tip Amount (THB)" data-ja="チップ金額（バーツ）">จำนวน Tips ที่โอน (บาท)</span>
               <span class="optional-tag lang-text" data-th="(ถ้ามี)" data-en="(Optional)" data-ja="(任意)">(ถ้ามี)</span>
             </label>
-            <input type="number" id="tip-amount" class="form-input" min="0" step="1"
+            <input type="number" id="tip-amount" class="form-input" min="0" step="1" inputmode="numeric"
                    data-ph-th="เช่น 100 (ไม่ใส่ได้)"
                    data-ph-en="e.g., 100 (optional)"
                    data-ph-ja="例：100（任意）"
@@ -779,17 +778,14 @@
   </div>
 
   <script>
-    // =========================================================================
-    // ตั้งค่า URL ของ n8n Webhook ที่นี่ (Production URL ของโหนด Webhook ใน n8n)
-    // =========================================================================
     const N8N_WEBHOOK_URL = "https://n8n.srv1711182.hstgr.cloud/webhook/whisky-bistro-request-song";
 
     let compressedSlipBase64 = "";
     let slipMimeType = "";
     let slipFileName = "";
     let isSubmitting = false;
+    let lastSubmittedPayload = null;
 
-    // ระบบเปลี่ยนภาษา
     function switchLanguage(lang) {
       localStorage.setItem('preferred_language', lang);
       document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -803,6 +799,9 @@
         const ph = input.getAttribute(`data-ph-${lang}`);
         if (ph) input.placeholder = ph;
       });
+      if (document.getElementById('success-state').style.display === 'block') {
+        renderSuccessSummary(lastSubmittedPayload, lang);
+      }
     }
 
     function openQrModal(src) {
@@ -812,6 +811,7 @@
     }
 
     function openConfirmModal() {
+      if (document.activeElement) document.activeElement.blur();
       document.getElementById('confirm-request-modal').classList.add('open');
     }
 
@@ -856,7 +856,20 @@
           document.getElementById('slip-preview-wrapper').style.display = 'block';
           document.getElementById('slip-upload-label').style.display = 'none';
         };
+        img.onerror = function() {
+          const lang = localStorage.getItem('preferred_language') || 'th';
+          const msg = lang === 'en'
+            ? 'Cannot read this image file. Please select a JPG or PNG image.'
+            : lang === 'ja'
+              ? 'この画像ファイルを読み込めません。JPGまたはPNG画像を選択してください。'
+              : 'ไม่สามารถอ่านไฟล์รูปภาพนี้ได้ กรุณาเลือกไฟล์รูปภาพ JPG หรือ PNG ค่ะ';
+          alert(msg);
+          clearSlip();
+        };
         img.src = event.target.result;
+      };
+      reader.onerror = function() {
+        clearSlip();
       };
       reader.readAsDataURL(file);
     });
@@ -870,21 +883,35 @@
       document.getElementById('slip-upload-label').style.display = 'flex';
     }
 
-    // เมื่อกดปุ่ม "ยืนยันคำขอเพลง" ให้เปิด Popup Alert ยืนยันก่อนส่งจริง
     document.getElementById('song-request-form').addEventListener('submit', function(e) {
       e.preventDefault();
       if (isSubmitting) return;
       openConfirmModal();
     });
 
-    // เมื่อกด "รับทราบและส่งคำขอ" ใน Popup
     function confirmAndSubmitRequest() {
       if (isSubmitting) return;
       closeConfirmModal();
       submitSongRequest();
     }
 
-    // ส่งข้อมูลไปยัง n8n Webhook
+    function renderSuccessSummary(payload, lang) {
+      if (!payload) return;
+      const labels = {
+        th: { table: 'โต๊ะ', song: 'เพลง', artist: 'ศิลปิน', tip: 'Tips', unit: 'บาท' },
+        en: { table: 'Table', song: 'Song', artist: 'Artist', tip: 'Tips', unit: 'THB' },
+        ja: { table: 'テーブル', song: '曲名', artist: 'アーティスト', tip: 'チップ', unit: 'バーツ' }
+      }[lang] || { table: 'โต๊ะ', song: 'เพลง', artist: 'ศิลปิน', tip: 'Tips', unit: 'บาท' };
+
+      const summaryEl = document.getElementById('success-summary');
+      summaryEl.innerHTML = `
+        <div><strong>${labels.table}:</strong> ${escapeHtml(payload.table_number)}</div>
+        <div><strong>${labels.song}:</strong> ${escapeHtml(payload.song_name)}</div>
+        <div><strong>${labels.artist}:</strong> ${escapeHtml(payload.artist_name)}</div>
+        ${payload.tip_amount ? `<div><strong>${labels.tip}:</strong> ${escapeHtml(payload.tip_amount)} ${labels.unit}</div>` : ''}
+      `;
+    }
+
     async function submitSongRequest() {
       isSubmitting = true;
       const btn = document.getElementById('submit-btn');
@@ -913,24 +940,22 @@
           body: JSON.stringify(payload)
         });
 
-        if (!res.ok) throw new Error('Network error: ' + res.status);
+        const resData = await res.json().catch(() => ({}));
+        if (!res.ok || resData.status === 'error') {
+          throw new Error(resData.message || 'Network error: ' + res.status);
+        }
 
-        // แสดงหน้าสำเร็จ
+        lastSubmittedPayload = payload;
         document.getElementById('song-request-form').style.display = 'none';
         document.getElementById('success-state').style.display = 'block';
-
-        const summaryEl = document.getElementById('success-summary');
-        summaryEl.innerHTML = `
-          <div><strong>โต๊ะ:</strong> ${escapeHtml(payload.table_number)}</div>
-          <div><strong>เพลง:</strong> ${escapeHtml(payload.song_name)}</div>
-          <div><strong>ศิลปิน:</strong> ${escapeHtml(payload.artist_name)}</div>
-          ${payload.tip_amount ? `<div><strong>Tips:</strong> ${escapeHtml(payload.tip_amount)} บาท</div>` : ''}
-        `;
+        renderSuccessSummary(payload, lang);
       } catch (err) {
         console.error(err);
         const errMsg = lang === 'en'
           ? 'Failed to send request. Please try again or inform our staff.'
-          : 'เกิดข้อผิดพลาดในการส่งคำขอเพลง กรุณาลองใหม่อีกครั้งหรือแจ้งพนักงานค่ะ';
+          : lang === 'ja'
+            ? 'リクエストの送信に失敗しました。もう一度お試しいただくか、スタッフまでお知らせください。'
+            : 'เกิดข้อผิดพลาดในการส่งคำขอเพลง กรุณาลองใหม่อีกครั้งหรือแจ้งพนักงานค่ะ';
         alert(errMsg);
       } finally {
         isSubmitting = false;
@@ -940,6 +965,7 @@
     }
 
     function resetForm() {
+      lastSubmittedPayload = null;
       document.getElementById('song-request-form').reset();
       clearSlip();
       document.getElementById('success-state').style.display = 'none';
@@ -953,7 +979,10 @@
     }
 
     document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') closeConfirmModal();
+      if (e.key === 'Escape') {
+        closeConfirmModal();
+        document.getElementById('qr-modal').style.display = 'none';
+      }
     });
 
     document.addEventListener('DOMContentLoaded', () => {
