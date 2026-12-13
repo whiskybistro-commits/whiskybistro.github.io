@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คิวขอเพลงสด (สำหรับนักดนตรี) - Whisky Bistro</title>
+  <link rel="icon" type="image/x-icon" href="./favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+  <style>
+    :root {
+      --bg-page: #f5f2ed;
+      --surface: #ffffff;
+      --surface-soft: #faf7f2;
+      --border: #e6dfd5;
+      --text-main: #2d2621;
+      --text-sub: #7a7065;
+      --accent: #ba7c72;
+      --green: #16a34a;
+      --red: #dc2626;
+    }
+
+    * { box-sizing: border-box; }
+
+    body, button, input, select {
+      font-family: 'Noto Sans Thai', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    /* แถบด้านบน Sticky */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      box-shadow: 0 2px 10px rgba(45, 38, 33, 0.05);
+    }
+
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .icon-btn.active {
+      background: var(--text-main);
+      border-color: var(--text-main);
+      color: #ffffff;
+    }
+
+    /* แถบค้นหา + ตัวกรอง */
+    .controls-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .tab-group {
+      display: flex;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--text-main);
+      color: #ffffff;
+    }
+
+    .badge-count {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 1px 7px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .tab-btn:not(.active) .badge-count {
+      background: #e8e0d5;
+      color: var(--text-main);
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 180px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .filter-select {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* พื้นที่รายการเพลง */
+    .main-container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px 16px 40px 16px;
+    }
+
+    .song-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .song-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* การ์ดสีขาวล้วน */
+    .song-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 4px 14px rgba(45, 38, 33, 0.05);
+      transition: transform 0.15s ease;
+    }
+
+    .song-card.is-played {
+      opacity: 0.65;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .table-pill {
+      background: var(--text-main);
+      color: #ffffff;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    .time-text {
+      font-size: 11px;
+      color: var(--text-sub);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .card-middle {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .song-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .song-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .artist-name {
+      margin: 4px 0 0 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tip-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 8px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #047857;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* ภาพสลิปขนาดย่อ (แสดงเฉพาะเมื่อมีสลิป) */
+    .slip-thumb-wrap {
+      position: relative;
+      width: 72px;
+      height: 92px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid #d6cfc7;
+      background: #ffffff;
+      cursor: zoom-in;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      transition: transform 0.15s ease;
+    }
+
+    .slip-thumb-wrap:hover {
+      transform: scale(1.04);
+      border-color: var(--accent);
+    }
+
+    .slip-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slip-thumb-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #2563eb;
+      background: #eff6ff;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .slip-zoom-badge {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.65);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-yt {
+      flex: 1;
+      background: #dc2626;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .btn-yt:hover {
+      background: #b91c1c;
+    }
+
+    .btn-yt.search-mode {
+      background: #f3f0eb;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-play-toggle {
+      flex: 1.2;
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-play-toggle:hover:not(:disabled) {
+      background: #15803d;
+    }
+
+    .btn-play-toggle.undo {
+      background: #f3f0eb;
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+    }
+
+    .btn-play-toggle:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-sub);
+      background: #ffffff;
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+    }
+
+    .show-all-btn {
+      margin-top: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Modal ขยายภาพสลิป */
+    .slip-modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .slip-modal.open {
+      display: flex;
+    }
+
+    .slip-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 22px;
+      color: #ffffff;
+      font-size: 38px;
+      font-weight: bold;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .slip-modal-img {
+      max-width: 92%;
+      max-height: 75vh;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .slip-modal-caption {
+      margin-top: 12px;
+      color: #f5f2ed;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .slip-modal-drive-btn {
+      margin-top: 10px;
+      background: #ffffff;
+      color: #111827;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .spin {
+      animation: spin 1s linear infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand-left">
+          <img src="https://drive.google.com/thumbnail?id=1_yovqJsbiPRpoa5Mnr6GL6nmUsHXEJmp&sz=w200" alt="Logo" class="brand-logo">
+          <div>
+            <h1 class="brand-title">คิวขอเพลงสด (หน้าเวที)</h1>
+            <div class="brand-sub">
+              <span class="live-dot" id="liveDot"></span>
+              <span id="lastUpdatedText">กำลังโหลดข้อมูล...</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="soundToggleBtn" onclick="toggleSound()">
+            <span class="material-symbols-outlined" style="font-size: 17px;">notifications_off</span>
+            <span>เสียงเตือน: ปิด</span>
+          </button>
+          <button type="button" class="icon-btn" id="refreshBtn" onclick="fetchQueue(true)">
+            <span class="material-symbols-outlined" id="refreshIcon" style="font-size: 17px;">sync</span>
+            <span>รีเฟรช</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="tab-group">
+          <button class="tab-btn active" id="tabPending" onclick="setStatusTab('pending')">
+            <span>รอเล่น</span>
+            <span class="badge-count" id="countPending">0</span>
+          </button>
+          <button class="tab-btn" id="tabPlayed" onclick="setStatusTab('played')">
+            <span>เล่นแล้ว</span>
+            <span class="badge-count" id="countPlayed">0</span>
+          </button>
+          <button class="tab-btn" id="tabAll" onclick="setStatusTab('all')">
+            <span>ทั้งหมด</span>
+            <span class="badge-count" id="countAll">0</span>
+          </button>
+        </div>
+
+        <input type="text" id="searchInput" class="search-input" placeholder="ค้นหาเพลง, ศิลปิน, โต๊ะ..." oninput="renderSongs()">
+
+        <select id="timeFilter" class="filter-select" onchange="renderSongs()">
+          <option value="tonight" selected>คืนนี้ (7 ชม. ล่าสุด)</option>
+          <option value="all">ทุกช่วงเวลา (ทั้งหมด)</option>
+        </select>
+
+        <select id="sortOrder" class="filter-select" onchange="renderSongs()">
+          <option value="newest">ใหม่ล่าสุดอยู่บน</option>
+          <option value="oldest">มาก่อนอยู่บน (ตามคิว)</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div id="songContainer" class="song-grid"></div>
+  </main>
+
+  <!-- Modal ขยายดูภาพสลิปขนาดใหญ่ -->
+  <div id="slipModal" class="slip-modal" onclick="if (event.target === this) closeSlipModal()">
+    <span class="slip-modal-close" onclick="closeSlipModal()">&times;</span>
+    <img id="slipModalImg" class="slip-modal-img" src="" alt="สลิปโอนเงิน"
+         onerror="this.style.display='none';">
+    <div id="slipModalCaption" class="slip-modal-caption"></div>
+    <a id="slipModalDriveLink" class="slip-modal-drive-btn" href="#" target="_blank" rel="noopener noreferrer">
+      <span class="material-symbols-outlined" style="font-size: 17px;">open_in_new</span>
+      <span>เปิดภาพต้นฉบับใน Google Drive</span>
+    </a>
+  </div>
+
+  <script>
+    const STAGE_WEBHOOK_URL = "https://n8n.srv1711182.hstgr.cloud/webhook/whisky-bistro-stage-queue";
+    const REFRESH_INTERVAL_MS = 15000;
+    const RECENT_HOURS = 7;
+
+    let allSongs = [];
+    let currentTab = 'pending';
+    let soundEnabled = false;
+    let knownPendingCount = null;
+    let isFetching = false;
+    let refreshTimer = null;
+
+    function parseThaiTimestamp(ts) {
+      const m = String(ts || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})[,\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+      if (!m) return 0;
+      let year = parseInt(m[3], 10);
+      if (year > 2400) year -= 543;
+      const month = parseInt(m[2], 10) - 1;
+      const day = parseInt(m[1], 10);
+      const hour = parseInt(m[4], 10);
+      const min = parseInt(m[5], 10);
+      const sec = parseInt(m[6] || '0', 10);
+      return Date.UTC(year, month, day, hour - 7, min, sec);
+    }
+
+    // คืนค่าวันที่ตามเวลาไทยในรูปแบบ DD/MM/YYYY (พ.ศ.) เช่น "13/12/2569"
+    function getThaiDateKey(tsMs) {
+      if (!tsMs) return '';
+      const d = new Date(tsMs + (7 * 60 * 60 * 1000));
+      const day = String(d.getUTCDate()).padStart(2, '0');
+      const month = String(d.getUTCMonth() + 1).padStart(2, '0');
+      const beYear = d.getUTCFullYear() + 543;
+      return `${day}/${month}/${beYear}`;
+    }
+
+    // สร้างตัวเลือกย้อนหลัง 7 วันล่าสุดใน <select id="timeFilter">
+    function updateTimeFilterOptions() {
+      const selectEl = document.getElementById('timeFilter');
+      const prevVal = selectEl.value || 'tonight';
+      const thaiDays = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
+
+      // นับจำนวนเพลงในแต่ละวัน
+      const countsByDate = {};
+      allSongs.forEach(s => {
+        if (s.dateKey) {
+          countsByDate[s.dateKey] = (countsByDate[s.dateKey] || 0) + 1;
+        }
+      });
+
+      const cutoffMs = Date.now() - (RECENT_HOURS * 60 * 60 * 1000);
+      const recentCount = allSongs.filter(s => s.tsMs && s.tsMs >= cutoffMs).length;
+
+      let html = `<option value="tonight">คืนนี้ (${RECENT_HOURS} ชม. ล่าสุด) (${recentCount})</option>`;
+      html += `<optgroup label="แยกดูย้อนหลัง 7 วันล่าสุด">`;
+
+      const nowBkkMs = Date.now() + (7 * 60 * 60 * 1000);
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(nowBkkMs - (i * 24 * 60 * 60 * 1000));
+        const day = String(d.getUTCDate()).padStart(2, '0');
+        const month = String(d.getUTCMonth() + 1).padStart(2, '0');
+        const beYear = d.getUTCFullYear() + 543;
+        const dateKey = `${day}/${month}/${beYear}`;
+        const weekdayLabel = thaiDays[d.getUTCDay()];
+        const dayCount = countsByDate[dateKey] || 0;
+
+        let label = `${weekdayLabel} ${dateKey}`;
+        if (i === 0) label = `วันนี้ (${dateKey})`;
+        else if (i === 1) label = `เมื่อวาน (${dateKey})`;
+
+        html += `<option value="day:${dateKey}">${label} (${dayCount})</option>`;
+      }
+
+      html += `</optgroup>`;
+      html += `<option value="all">ทุกช่วงเวลา (ทั้งหมด ${allSongs.length})</option>`;
+
+      selectEl.innerHTML = html;
+
+      // คงค่าเดิมที่ผู้ใช้เลือกไว้ (ถ้ายังมีในรายการ)
+      const hasPrev = Array.from(selectEl.options).some(opt => opt.value === prevVal);
+      selectEl.value = hasPrev ? prevVal : 'tonight';
+    }
+
+    function getSafeYoutubeUrl(rawLink, songName, artistName) {
+      const link = String(rawLink || '').trim();
+      const match = link.match(/https?:\/\/[^\s]+/i);
+      if (match) {
+        try {
+          const u = new URL(match[0]);
+          if (u.protocol === 'http:' || u.protocol === 'https:') {
+            return { url: u.href, isDirect: true };
+          }
+        } catch (e) {}
+      }
+      return {
+        url: `https://www.youtube.com/results?search_query=${encodeURIComponent(songName + ' ' + artistName)}`,
+        isDirect: false
+      };
+    }
+
+    function getSlipImageUrls(rawSlip) {
+      const slip = String(rawSlip || '').trim();
+      if (!/^https?:\/\/[^\s]+$/i.test(slip)) return null;
+      const match = slip.match(/\/d\/([a-zA-Z0-9_-]+)/) || slip.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (match && match[1]) {
+        const fileId = match[1];
+        return {
+          thumb: `https://drive.google.com/thumbnail?id=${fileId}&sz=w300`,
+          large: `https://drive.google.com/thumbnail?id=${fileId}&sz=w1200`,
+          original: slip
+        };
+      }
+      return { thumb: slip, large: slip, original: slip };
+    }
+
+    function openSlipFromEl(el) {
+      const largeUrl = el.getAttribute('data-large');
+      const originalUrl = el.getAttribute('data-original');
+      const title = el.getAttribute('data-title') || '';
+      const imgEl = document.getElementById('slipModalImg');
+      imgEl.style.display = 'block';
+      imgEl.src = largeUrl;
+      document.getElementById('slipModalCaption').textContent = title;
+      document.getElementById('slipModalDriveLink').href = originalUrl;
+      document.getElementById('slipModal').classList.add('open');
+    }
+
+    function closeSlipModal() {
+      document.getElementById('slipModal').classList.remove('open');
+      document.getElementById('slipModalImg').src = '';
+    }
+
+    function playChime() {
+      if (!soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.45);
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('soundToggleBtn');
+      if (soundEnabled) {
+        btn.classList.add('active');
+        btn.innerHTML = `<span class="material-symbols-outlined" style="font-size: 17px;">notifications_active</span><span>เสียงเตือน: เปิด</span>`;
+        playChime();
+      } else {
+        btn.classList.remove('active');
+        btn.innerHTML = `<span class="material-symbols-outlined" style="font-size: 17px;">notifications_off</span><span>เสียงเตือน: ปิด</span>`;
+      }
+    }
+
+    function setStatusTab(tab) {
+      currentTab = tab;
+      document.getElementById('tabPending').classList.toggle('active', tab === 'pending');
+      document.getElementById('tabPlayed').classList.toggle('active', tab === 'played');
+      document.getElementById('tabAll').classList.toggle('active', tab === 'all');
+      renderSongs();
+    }
+
+    function showAllTimes() {
+      document.getElementById('timeFilter').value = 'all';
+      renderSongs();
+    }
+
+    async function fetchQueue(manual = false) {
+      if (isFetching) return;
+      isFetching = true;
+      const icon = document.getElementById('refreshIcon');
+      icon.classList.add('spin');
+
+      try {
+        const res = await fetch(STAGE_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'get_queue' })
+        });
+        const data = await res.json();
+        if (!res.ok || data.status !== 'success') {
+          throw new Error(data.message || 'Load failed');
+        }
+
+        allSongs = (data.songs || []).map(s => {
+          const tsMs = parseThaiTimestamp(s.timestamp);
+          return {
+            ...s,
+            tsMs,
+            dateKey: getThaiDateKey(tsMs)
+          };
+        });
+
+        updateTimeFilterOptions();
+
+        const cutoffMs = Date.now() - (RECENT_HOURS * 60 * 60 * 1000);
+        const pendingCount = allSongs.filter(s => !s.isPlayed && s.tsMs >= cutoffMs).length;
+        if (knownPendingCount !== null && pendingCount > knownPendingCount) {
+          playChime();
+        }
+        knownPendingCount = pendingCount;
+
+        const nowStr = new Date().toLocaleTimeString('th-TH', { hour12: false });
+        document.getElementById('lastUpdatedText').textContent = `อัปเดตล่าสุด ${nowStr} (รีเฟรชอัตโนมัติทุก 15 วิ)`;
+        document.getElementById('liveDot').style.background = '#16a34a';
+
+        renderSongs();
+      } catch (err) {
+        console.error(err);
+        document.getElementById('lastUpdatedText').textContent = 'เชื่อมต่อไม่ได้ กำลังลองใหม่...';
+        document.getElementById('liveDot').style.background = '#dc2626';
+        if (manual) alert('ไม่สามารถดึงข้อมูลคิวเพลงได้ กรุณาตรวจสอบ Workflow n8n');
+      } finally {
+        isFetching = false;
+        icon.classList.remove('spin');
+      }
+    }
+
+    async function togglePlayStatus(timestamp, targetPlayed, btnEl) {
+      btnEl.disabled = true;
+      const oldHtml = btnEl.innerHTML;
+      btnEl.innerHTML = `<span class="material-symbols-outlined spin" style="font-size:17px;">sync</span><span>กำลังบันทึก...</span>`;
+
+      try {
+        const res = await fetch(STAGE_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'mark_played',
+            timestamp: timestamp,
+            played: targetPlayed
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.status === 'error') {
+          throw new Error(data.message || 'Update failed');
+        }
+
+        const item = allSongs.find(s => s.timestamp === timestamp);
+        if (item) item.isPlayed = targetPlayed;
+
+        const cutoffMs = Date.now() - (RECENT_HOURS * 60 * 60 * 1000);
+        knownPendingCount = allSongs.filter(s => !s.isPlayed && s.tsMs >= cutoffMs).length;
+        renderSongs();
+      } catch (err) {
+        console.error(err);
+        alert('อัปเดตสถานะไม่สำเร็จ กรุณาลองใหม่อีกครั้ง');
+        btnEl.disabled = false;
+        btnEl.innerHTML = oldHtml;
+      }
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = String(str || '');
+      return div.innerHTML;
+    }
+
+    function renderSongs() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const timeFilter = document.getElementById('timeFilter').value;
+      const sortOrder = document.getElementById('sortOrder').value;
+      const cutoffMs = Date.now() - (RECENT_HOURS * 60 * 60 * 1000);
+
+      const baseFiltered = allSongs.filter(s => {
+        if (timeFilter === 'tonight') {
+          if (!s.tsMs || s.tsMs < cutoffMs) return false;
+        } else if (timeFilter.startsWith('day:')) {
+          const targetDateKey = timeFilter.slice(4);
+          if (s.dateKey !== targetDateKey) return false;
+        }
+
+        if (query) {
+          const hay = `${s.songName} ${s.artistName} ${s.tableNumber}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      const pendingList = baseFiltered.filter(s => !s.isPlayed);
+      const playedList = baseFiltered.filter(s => s.isPlayed);
+
+      document.getElementById('countPending').textContent = pendingList.length;
+      document.getElementById('countPlayed').textContent = playedList.length;
+      document.getElementById('countAll').textContent = baseFiltered.length;
+
+      let displayList = currentTab === 'pending'
+        ? pendingList
+        : (currentTab === 'played' ? playedList : baseFiltered);
+
+      displayList = [...displayList].sort((a, b) => {
+        return sortOrder === 'newest' ? (b.tsMs - a.tsMs) : (a.tsMs - b.tsMs);
+      });
+
+      const container = document.getElementById('songContainer');
+      if (displayList.length === 0) {
+        const showAllBtnHtml = (timeFilter !== 'all' && allSongs.length > 0)
+          ? `<button type="button" class="show-all-btn" onclick="showAllTimes()">ดูคิวย้อนหลังทั้งหมด (${allSongs.length})</button>`
+          : '';
+        container.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <span class="material-symbols-outlined" style="font-size: 46px; color: #b8afa4; margin-bottom: 8px;">queue_music</span>
+            <div style="font-size: 16px; font-weight: 800; color: var(--text-main);">ไม่มีรายการเพลงในหมวดนี้</div>
+            <div style="font-size: 13px; margin-top: 4px;">รายการใหม่จะอัปเดตอัตโนมัติทุก 15 วินาที</div>
+            ${showAllBtnHtml}
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = displayList.map(song => {
+        const yt = getSafeYoutubeUrl(song.youtubeLink, song.songName, song.artistName);
+        const slip = getSlipImageUrls(song.slipUrl);
+        const hasTip = song.tipAmount > 0;
+
+        const tipHtml = hasTip
+          ? `<div class="tip-pill">💸 ทิปส์ ${song.tipAmount.toLocaleString('en-US')} ฿</div>`
+          : '';
+
+        const slipThumbHtml = slip
+          ? `
+            <div class="slip-thumb-wrap"
+                 data-large="${escapeHtml(slip.large)}"
+                 data-original="${escapeHtml(slip.original)}"
+                 data-title="${escapeHtml('โต๊ะ ' + song.tableNumber + ' - ' + song.songName)}"
+                 onclick="openSlipFromEl(this)">
+              <img src="${escapeHtml(slip.thumb)}"
+                   alt="สลิปโอนเงิน"
+                   class="slip-thumb-img"
+                   loading="lazy"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="slip-thumb-fallback">
+                <span class="material-symbols-outlined" style="font-size:20px;">receipt_long</span>
+                <span>ดูสลิป</span>
+              </div>
+              <span class="slip-zoom-badge">
+                <span class="material-symbols-outlined" style="font-size:13px;">zoom_in</span>
+              </span>
+            </div>
+          `
+          : '';
+
+        const safeTsAttr = escapeHtml(song.timestamp).replace(/'/g, '&#39;');
+        const nextPlayed = !song.isPlayed;
+
+        return `
+          <article class="song-card ${song.isPlayed ? 'is-played' : ''}">
+            <div>
+              <div class="card-top">
+                <span class="table-pill">โต๊ะ ${escapeHtml(song.tableNumber)}</span>
+                <span class="time-text">${escapeHtml(song.timestamp)}</span>
+              </div>
+
+              <div class="card-middle" style="margin-top: 12px;">
+                <div class="song-info">
+                  <h2 class="song-title">${escapeHtml(song.songName)}</h2>
+                  <p class="artist-name">
+                    <span class="material-symbols-outlined" style="font-size: 16px; color: var(--accent);">mic</span>
+                    <span>${escapeHtml(song.artistName)}</span>
+                  </p>
+                  ${tipHtml}
+                </div>
+                ${slipThumbHtml}
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <a href="${escapeHtml(yt.url)}" target="_blank" rel="noopener noreferrer" class="btn-yt ${yt.isDirect ? '' : 'search-mode'}">
+                <span class="material-symbols-outlined" style="font-size: 17px;">${yt.isDirect ? 'play_arrow' : 'search'}</span>
+                <span>${yt.isDirect ? 'เปิด YouTube' : 'ค้นหาเพลง'}</span>
+              </a>
+              <button type="button"
+                      class="btn-play-toggle ${song.isPlayed ? 'undo' : ''}"
+                      onclick="togglePlayStatus('${safeTsAttr}', ${nextPlayed}, this)">
+                <span class="material-symbols-outlined" style="font-size: 17px;">${song.isPlayed ? 'undo' : 'check_circle'}</span>
+                <span>${song.isPlayed ? 'ย้อนเป็นรอเล่น' : 'เล่นแล้ว'}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeSlipModal();
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      fetchQueue();
+      refreshTimer = setInterval(() => fetchQueue(false), REFRESH_INTERVAL_MS);
+    });
+  </script>
+</body>
+</html>
