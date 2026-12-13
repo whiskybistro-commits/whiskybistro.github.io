@@ -214,6 +214,9 @@
       border-color: var(--accent-color);
       box-shadow: 0 0 0 3px rgba(186, 124, 114, 0.15);
     }
+    select.form-input {
+      cursor: pointer;
+    }
 
     .tip-box {
       background-color: #faf7f2;
@@ -260,7 +263,6 @@
       font-weight: 600;
     }
 
-    /* ช่องติ๊กถูกให้ทิปส์เงินสดหน้าเวที */
     .cash-tip-label {
       display: flex;
       align-items: center;
@@ -598,19 +600,15 @@
           <span class="lang-text" data-th="ข้อมูลการขอเพลง" data-en="Song Request Details" data-ja="リクエスト詳細">ข้อมูลการขอเพลง</span>
         </div>
 
-        <!-- เลขโต๊ะที่ขอเพลง (ตัวเลข 1-130 เท่านั้น) -->
+        <!-- เลขโต๊ะที่ขอเพลง (ลิสต์เลือกได้ 1 โต๊ะ 1-130) -->
         <div class="form-group">
           <label class="form-label" for="table-number">
-            <span class="lang-text" data-th="เลขโต๊ะที่ขอเพลง (1 - 130)" data-en="Table Number (1 - 130)" data-ja="テーブル番号（1〜130）">เลขโต๊ะที่ขอเพลง (1 - 130)</span>
+            <span class="lang-text" data-th="เลขโต๊ะที่ขอเพลง" data-en="Table Number" data-ja="テーブル番号">เลขโต๊ะที่ขอเพลง</span>
             <span class="required-star">*</span>
           </label>
-          <input type="text" id="table-number" class="form-input" required
-                 inputmode="numeric" maxlength="3" pattern="[0-9]*"
-                 oninput="this.value = this.value.replace(/\D/g, '')"
-                 data-ph-th="ระบุเลขโต๊ะ 1 - 130"
-                 data-ph-en="Enter table number (1 - 130)"
-                 data-ph-ja="テーブル番号を入力（1〜130）"
-                 placeholder="ระบุเลขโต๊ะ 1 - 130">
+          <select id="table-number" class="form-input" required>
+            <option value="" disabled selected>-- กรุณาเลือกเลขโต๊ะ (1 - 130) --</option>
+          </select>
         </div>
 
         <div class="form-group">
@@ -803,6 +801,33 @@
     let isSubmitting = false;
     let lastSubmittedPayload = null;
 
+    // สร้างตัวเลือกเลขโต๊ะ 1 - 130 ตามภาษาที่เลือก
+    function populateTableOptions(lang) {
+      const selectEl = document.getElementById('table-number');
+      const currentVal = selectEl.value;
+      const placeholderMap = {
+        th: '-- กรุณาเลือกเลขโต๊ะ (1 - 130) --',
+        en: '-- Select Table Number (1 - 130) --',
+        ja: '-- テーブル番号を選択（1〜130）--'
+      };
+      const prefixMap = {
+        th: 'โต๊ะ ',
+        en: 'Table ',
+        ja: 'テーブル '
+      };
+      const placeholderText = placeholderMap[lang] || placeholderMap.th;
+      const prefix = prefixMap[lang] || prefixMap.th;
+
+      let html = `<option value="" disabled ${currentVal === '' ? 'selected' : ''}>${placeholderText}</option>`;
+      for (let i = 1; i <= 130; i++) {
+        html += `<option value="${i}">${prefix}${i}</option>`;
+      }
+      selectEl.innerHTML = html;
+      if (currentVal) {
+        selectEl.value = currentVal;
+      }
+    }
+
     function switchLanguage(lang) {
       localStorage.setItem('preferred_language', lang);
       document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -816,6 +841,7 @@
         const ph = input.getAttribute(`data-ph-${lang}`);
         if (ph) input.placeholder = ph;
       });
+      populateTableOptions(lang);
       if (document.getElementById('success-state').style.display === 'block') {
         renderSuccessSummary(lastSubmittedPayload, lang);
       }
@@ -903,23 +929,21 @@
       e.preventDefault();
       if (isSubmitting) return;
 
-      const tableInput = document.getElementById('table-number');
-      const rawTable = tableInput.value.replace(/\D/g, '');
-      const tableNum = parseInt(rawTable, 10);
+      const tableSelect = document.getElementById('table-number');
+      const tableNum = parseInt(tableSelect.value, 10);
       const lang = localStorage.getItem('preferred_language') || 'th';
 
-      if (!rawTable || isNaN(tableNum) || tableNum < 1 || tableNum > 130) {
+      if (!tableSelect.value || isNaN(tableNum) || tableNum < 1 || tableNum > 130) {
         const msg = lang === 'en'
-          ? 'Please enter a valid table number between 1 and 130.'
+          ? 'Please select a table number (1 - 130).'
           : lang === 'ja'
-            ? 'テーブル番号は1〜130の数字で入力してください。'
-            : 'กรุณากรอกเลขโต๊ะเป็นตัวเลข 1 - 130 เท่านั้นค่ะ';
+            ? 'テーブル番号（1〜130）を選択してください。'
+            : 'กรุณาเลือกเลขโต๊ะ (1 - 130) ค่ะ';
         alert(msg);
-        tableInput.focus();
+        tableSelect.focus();
         return;
       }
 
-      tableInput.value = String(tableNum);
       openConfirmModal();
     });
 
@@ -957,10 +981,8 @@
       btn.disabled = true;
       btn.innerHTML = `<span class="material-symbols-outlined spin">progress_activity</span> <span>${sendingText}</span>`;
 
-      const tableNum = String(parseInt(document.getElementById('table-number').value.replace(/\D/g, ''), 10));
-
       const payload = {
-        table_number: tableNum,
+        table_number: document.getElementById('table-number').value,
         song_name: document.getElementById('song-name').value.trim(),
         artist_name: document.getElementById('artist-name').value.trim(),
         youtube_link: document.getElementById('youtube-link').value.trim(),
@@ -1005,6 +1027,7 @@
     function resetForm() {
       lastSubmittedPayload = null;
       document.getElementById('song-request-form').reset();
+      document.getElementById('table-number').value = '';
       clearSlip();
       document.getElementById('success-state').style.display = 'none';
       document.getElementById('song-request-form').style.display = 'block';
