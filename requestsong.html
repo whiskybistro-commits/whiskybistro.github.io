@@ -79,7 +79,6 @@
       box-sizing: border-box;
     }
 
-    /* แถบด้านบน: ปุ่มกลับหน้าหลัก + ปุ่มเปลี่ยนภาษา */
     .top-bar {
       display: flex;
       justify-content: space-between;
@@ -159,7 +158,6 @@
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
     }
 
-    /* การ์ดฟอร์มหลัก */
     .content-card {
       background-color: var(--card-bg);
       border: 1px solid var(--border-color);
@@ -220,7 +218,6 @@
       box-shadow: 0 0 0 3px rgba(186, 124, 114, 0.15);
     }
 
-    /* โซน Tip & QR Code */
     .tip-box {
       background-color: #faf7f2;
       border: 1px dashed #d3c6b6;
@@ -266,7 +263,37 @@
       font-weight: 600;
     }
 
-    /* อัปโหลดสลิป */
+    /* ช่องติ๊กถูกให้ทิปส์เงินสดหน้าเวที */
+    .cash-tip-check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      background-color: #ffffff;
+      border: 1.5px solid #d8cfc4;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .cash-tip-check:has(input:checked) {
+      background-color: #ecfdf5;
+      border-color: #16a34a;
+      color: #166534;
+    }
+    .cash-tip-check input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: #16a34a;
+      cursor: pointer;
+      margin: 0;
+      flex-shrink: 0;
+    }
+
     .file-upload-label {
       display: flex;
       flex-direction: column;
@@ -312,7 +339,6 @@
       cursor: pointer;
     }
 
-    /* กล่องแจ้งเตือนสำคัญ */
     .notice-box {
       background-color: #fcf6ec;
       border: 1px solid #ebdcb9;
@@ -329,7 +355,6 @@
       font-weight: 600;
     }
 
-    /* ปุ่มยืนยัน */
     .submit-btn {
       width: 100%;
       padding: 14px 20px;
@@ -356,7 +381,6 @@
       cursor: not-allowed;
     }
 
-    /* หน้าจอส่งคำขอสำเร็จ */
     .success-state {
       display: none;
       text-align: center;
@@ -402,7 +426,6 @@
       padding-top: 16px;
     }
 
-    /* Modal แจ้งเตือนก่อนยืนยันส่งคำขอเพลง */
     .confirm-modal-backdrop {
       display: none;
       position: fixed;
@@ -499,7 +522,6 @@
       background-color: #463c35;
     }
 
-    /* Lightbox สำหรับซูม QR Code */
     .img-modal {
       display: none;
       position: fixed;
@@ -546,7 +568,6 @@
   <div class="bg-top-cover"></div>
 
   <div class="container-layout">
-    <!-- แถบปุ่มย้อนกลับ + เปลี่ยนภาษา -->
     <div class="top-bar">
       <a href="index.html" class="back-btn">
         <span class="material-symbols-outlined" style="font-size: 18px;">arrow_back</span>
@@ -559,7 +580,6 @@
       </div>
     </div>
 
-    <!-- หัวหน้าเพจ -->
     <header class="header-banner">
       <img src="https://drive.google.com/thumbnail?id=1_yovqJsbiPRpoa5Mnr6GL6nmUsHXEJmp&sz=w1000" alt="Whisky Bistro Logo" class="center-logo">
       <h1 class="page-title">
@@ -574,7 +594,6 @@
       </p>
     </header>
 
-    <!-- การ์ดแบบฟอร์ม -->
     <main class="content-card">
       <form id="song-request-form">
         <div class="form-section-title">
@@ -582,17 +601,17 @@
           <span class="lang-text" data-th="ข้อมูลการขอเพลง" data-en="Song Request Details" data-ja="リクエスト詳細">ข้อมูลการขอเพลง</span>
         </div>
 
-        <!-- เลขโต๊ะที่ขอเพลง -->
+        <!-- เลขโต๊ะที่ขอเพลง (ตัวเลข 1-130 เท่านั้น) -->
         <div class="form-group">
           <label class="form-label" for="table-number">
-            <span class="lang-text" data-th="เลขโต๊ะที่ขอเพลง" data-en="Table Number" data-ja="テーブル番号">เลขโต๊ะที่ขอเพลง</span>
+            <span class="lang-text" data-th="เลขโต๊ะที่ขอเพลง (โต๊ะ 1 - 130)" data-en="Table Number (1 - 130)" data-ja="テーブル番号（1〜130）">เลขโต๊ะที่ขอเพลง (โต๊ะ 1 - 130)</span>
             <span class="required-star">*</span>
           </label>
-          <input type="text" id="table-number" class="form-input" required
-                 data-ph-th="เช่น โต๊ะ A1, โต๊ะ 5, หน้าเวที"
-                 data-ph-en="e.g., Table A1, Table 5"
-                 data-ph-ja="例：A1、テーブル5"
-                 placeholder="เช่น โต๊ะ A1, โต๊ะ 5, หน้าเวที">
+          <input type="text" id="table-number" class="form-input" inputmode="numeric" maxlength="3" required
+                 data-ph-th="กรอกเฉพาะตัวเลข 1 - 130 (เช่น 15)"
+                 data-ph-en="Enter table number 1 - 130 (e.g., 15)"
+                 data-ph-ja="1〜130の数字を入力（例：15）"
+                 placeholder="กรอกเฉพาะตัวเลข 1 - 130 (เช่น 15)">
         </div>
 
         <!-- ชื่อเพลง -->
@@ -621,7 +640,7 @@
                  placeholder="ระบุชื่อศิลปินหรือวงดนตรี">
         </div>
 
-        <!-- ลิงก์ YouTube (ใช้ type="text" เพื่อรองรับการวางข้อความติดมาตอนแชร์จากแอป) -->
+        <!-- ลิงก์ YouTube -->
         <div class="form-group">
           <label class="form-label" for="youtube-link">
             <span class="lang-text" data-th="ลิงก์ YouTube" data-en="YouTube Link" data-ja="YouTubeリンク">ลิงก์ YouTube</span>
@@ -640,6 +659,16 @@
             <span class="material-symbols-outlined" style="color: #c98a3b;">volunteer_activism</span>
             <span class="lang-text" data-th="มอบ Tips เป็นกำลังใจให้นักดนตรี (ถ้ามี)" data-en="Tip the Band (Optional)" data-ja="バンドへのチップ（任意）">มอบ Tips เป็นกำลังใจให้นักดนตรี (ถ้ามี)</span>
           </div>
+
+          <!-- ตัวเลือกให้ทิปส์เงินสดหน้าเวที -->
+          <label class="cash-tip-check" for="cash-tip">
+            <input type="checkbox" id="cash-tip">
+            <span class="material-symbols-outlined" style="font-size: 20px; color: #16a34a;">payments</span>
+            <span class="lang-text"
+                  data-th="ให้ทิปส์เงินสดหน้าเวที"
+                  data-en="Tip in cash at the stage"
+                  data-ja="ステージで現金チップを渡す">ให้ทิปส์เงินสดหน้าเวที</span>
+          </label>
 
           <!-- ภาพ QR Code รับ Tips ของร้าน -->
           <div class="qr-tip-container">
@@ -690,7 +719,6 @@
           </div>
         </div>
 
-        <!-- กล่องแจ้งเตือนตามเงื่อนไข -->
         <div class="notice-box">
           <span class="material-symbols-outlined" style="color: #c98a3b; font-size: 22px; flex-shrink: 0;">campaign</span>
           <div class="lang-text"
@@ -701,14 +729,12 @@
           </div>
         </div>
 
-        <!-- ปุ่มกดยืนยัน -->
         <button type="submit" class="submit-btn" id="submit-btn">
           <span class="material-symbols-outlined">send</span>
           <span class="lang-text" data-th="ยืนยันคำขอเพลง" data-en="Confirm Song Request" data-ja="リクエストを送信する">ยืนยันคำขอเพลง</span>
         </button>
       </form>
 
-      <!-- หน้าจอแสดงผลเมื่อส่งสำเร็จ -->
       <div class="success-state" id="success-state">
         <span class="material-symbols-outlined success-icon">check_circle</span>
         <h2 style="margin: 0 0 6px 0; font-size: 20px;" class="lang-text"
@@ -786,6 +812,11 @@
     let isSubmitting = false;
     let lastSubmittedPayload = null;
 
+    // บังคับให้ช่องเลขโต๊ะกรอกได้เฉพาะตัวเลขเท่านั้น
+    document.getElementById('table-number').addEventListener('input', function() {
+      this.value = this.value.replace(/\D/g, '');
+    });
+
     function switchLanguage(lang) {
       localStorage.setItem('preferred_language', lang);
       document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -819,7 +850,6 @@
       document.getElementById('confirm-request-modal').classList.remove('open');
     }
 
-    // ย่อขนาดและแปลงภาพสลิปเป็น Base64 เพื่อป้องกันไฟล์ใหญ่เกินขีดจำกัด Webhook
     document.getElementById('slip-file').addEventListener('change', function(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -886,6 +916,21 @@
     document.getElementById('song-request-form').addEventListener('submit', function(e) {
       e.preventDefault();
       if (isSubmitting) return;
+
+      const tableVal = document.getElementById('table-number').value.trim();
+      const tableNum = Number(tableVal);
+      if (!/^\d+$/.test(tableVal) || tableNum < 1 || tableNum > 130) {
+        const lang = localStorage.getItem('preferred_language') || 'th';
+        const msg = lang === 'en'
+          ? 'Please enter a valid table number between 1 and 130.'
+          : lang === 'ja'
+            ? 'テーブル番号は1〜130の数字で入力してください。'
+            : 'กรุณากรอกเลขโต๊ะเป็นตัวเลข 1 - 130 เท่านั้นค่ะ';
+        alert(msg);
+        document.getElementById('table-number').focus();
+        return;
+      }
+
       openConfirmModal();
     });
 
@@ -898,10 +943,10 @@
     function renderSuccessSummary(payload, lang) {
       if (!payload) return;
       const labels = {
-        th: { table: 'โต๊ะ', song: 'เพลง', artist: 'ศิลปิน', tip: 'Tips', unit: 'บาท' },
-        en: { table: 'Table', song: 'Song', artist: 'Artist', tip: 'Tips', unit: 'THB' },
-        ja: { table: 'テーブル', song: '曲名', artist: 'アーティスト', tip: 'チップ', unit: 'バーツ' }
-      }[lang] || { table: 'โต๊ะ', song: 'เพลง', artist: 'ศิลปิน', tip: 'Tips', unit: 'บาท' };
+        th: { table: 'โต๊ะ', song: 'เพลง', artist: 'ศิลปิน', tip: 'Tips โอน', unit: 'บาท', cashLabel: 'ทิปส์เงินสด', cashVal: 'ให้ทิปส์หน้าเวที' },
+        en: { table: 'Table', song: 'Song', artist: 'Artist', tip: 'Transfer Tip', unit: 'THB', cashLabel: 'Cash Tip', cashVal: 'At the stage' },
+        ja: { table: 'テーブル', song: '曲名', artist: 'アーティスト', tip: '振込チップ', unit: 'バーツ', cashLabel: '現金チップ', cashVal: 'ステージにて' }
+      }[lang] || { table: 'โต๊ะ', song: 'เพลง', artist: 'ศิลปิน', tip: 'Tips โอน', unit: 'บาท', cashLabel: 'ทิปส์เงินสด', cashVal: 'ให้ทิปส์หน้าเวที' };
 
       const summaryEl = document.getElementById('success-summary');
       summaryEl.innerHTML = `
@@ -909,6 +954,7 @@
         <div><strong>${labels.song}:</strong> ${escapeHtml(payload.song_name)}</div>
         <div><strong>${labels.artist}:</strong> ${escapeHtml(payload.artist_name)}</div>
         ${payload.tip_amount ? `<div><strong>${labels.tip}:</strong> ${escapeHtml(payload.tip_amount)} ${labels.unit}</div>` : ''}
+        ${payload.cash_tip ? `<div><strong>${labels.cashLabel}:</strong> ${labels.cashVal}</div>` : ''}
       `;
     }
 
@@ -928,6 +974,7 @@
         artist_name: document.getElementById('artist-name').value.trim(),
         youtube_link: document.getElementById('youtube-link').value.trim(),
         tip_amount: document.getElementById('tip-amount').value.trim(),
+        cash_tip: document.getElementById('cash-tip').checked,
         slip_base64: compressedSlipBase64,
         slip_mime_type: slipMimeType,
         slip_file_name: slipFileName
