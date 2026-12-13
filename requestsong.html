@@ -5,15 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ขอเพลงสด - Whisky Bistro Lamphun</title>
 
-  <!-- Favicon -->
   <link class="favicon" rel="icon" type="image/x-icon" href="./favicon.ico">
   
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&display=swap" rel="stylesheet">
   
-  <!-- Google Material Symbols Outlined -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
 
   <style>
@@ -264,7 +261,7 @@
     }
 
     /* ช่องติ๊กถูกให้ทิปส์เงินสดหน้าเวที */
-    .cash-tip-check {
+    .cash-tip-label {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -275,20 +272,20 @@
       border-radius: 10px;
       cursor: pointer;
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--primary-dark);
       transition: all 0.15s ease;
       user-select: none;
     }
-    .cash-tip-check:has(input:checked) {
-      background-color: #ecfdf5;
-      border-color: #16a34a;
-      color: #166534;
+    .cash-tip-label:has(input:checked) {
+      background-color: #edf7f0;
+      border-color: #2e7d32;
+      color: #1b5e20;
     }
-    .cash-tip-check input[type="checkbox"] {
-      width: 19px;
-      height: 19px;
-      accent-color: #16a34a;
+    .cash-tip-checkbox {
+      width: 20px;
+      height: 20px;
+      accent-color: #2e7d32;
       cursor: pointer;
       margin: 0;
       flex-shrink: 0;
@@ -604,17 +601,18 @@
         <!-- เลขโต๊ะที่ขอเพลง (ตัวเลข 1-130 เท่านั้น) -->
         <div class="form-group">
           <label class="form-label" for="table-number">
-            <span class="lang-text" data-th="เลขโต๊ะที่ขอเพลง (โต๊ะ 1 - 130)" data-en="Table Number (1 - 130)" data-ja="テーブル番号（1〜130）">เลขโต๊ะที่ขอเพลง (โต๊ะ 1 - 130)</span>
+            <span class="lang-text" data-th="เลขโต๊ะที่ขอเพลง (1 - 130)" data-en="Table Number (1 - 130)" data-ja="テーブル番号（1〜130）">เลขโต๊ะที่ขอเพลง (1 - 130)</span>
             <span class="required-star">*</span>
           </label>
-          <input type="text" id="table-number" class="form-input" inputmode="numeric" maxlength="3" required
-                 data-ph-th="กรอกเฉพาะตัวเลข 1 - 130 (เช่น 15)"
-                 data-ph-en="Enter table number 1 - 130 (e.g., 15)"
-                 data-ph-ja="1〜130の数字を入力（例：15）"
-                 placeholder="กรอกเฉพาะตัวเลข 1 - 130 (เช่น 15)">
+          <input type="text" id="table-number" class="form-input" required
+                 inputmode="numeric" maxlength="3" pattern="[0-9]*"
+                 oninput="this.value = this.value.replace(/\D/g, '')"
+                 data-ph-th="ระบุเลขโต๊ะ 1 - 130"
+                 data-ph-en="Enter table number (1 - 130)"
+                 data-ph-ja="テーブル番号を入力（1〜130）"
+                 placeholder="ระบุเลขโต๊ะ 1 - 130">
         </div>
 
-        <!-- ชื่อเพลง -->
         <div class="form-group">
           <label class="form-label" for="song-name">
             <span class="lang-text" data-th="ชื่อเพลง" data-en="Song Title" data-ja="曲名">ชื่อเพลง</span>
@@ -627,7 +625,6 @@
                  placeholder="ระบุชื่อเพลงที่ต้องการขอ">
         </div>
 
-        <!-- ชื่อศิลปิน -->
         <div class="form-group">
           <label class="form-label" for="artist-name">
             <span class="lang-text" data-th="ชื่อศิลปิน / วงดนตรี" data-en="Artist / Band Name" data-ja="アーティスト名">ชื่อศิลปิน / วงดนตรี</span>
@@ -640,7 +637,6 @@
                  placeholder="ระบุชื่อศิลปินหรือวงดนตรี">
         </div>
 
-        <!-- ลิงก์ YouTube -->
         <div class="form-group">
           <label class="form-label" for="youtube-link">
             <span class="lang-text" data-th="ลิงก์ YouTube" data-en="YouTube Link" data-ja="YouTubeリンク">ลิงก์ YouTube</span>
@@ -660,17 +656,6 @@
             <span class="lang-text" data-th="มอบ Tips เป็นกำลังใจให้นักดนตรี (ถ้ามี)" data-en="Tip the Band (Optional)" data-ja="バンドへのチップ（任意）">มอบ Tips เป็นกำลังใจให้นักดนตรี (ถ้ามี)</span>
           </div>
 
-          <!-- ตัวเลือกให้ทิปส์เงินสดหน้าเวที -->
-          <label class="cash-tip-check" for="cash-tip">
-            <input type="checkbox" id="cash-tip">
-            <span class="material-symbols-outlined" style="font-size: 20px; color: #16a34a;">payments</span>
-            <span class="lang-text"
-                  data-th="ให้ทิปส์เงินสดหน้าเวที"
-                  data-en="Tip in cash at the stage"
-                  data-ja="ステージで現金チップを渡す">ให้ทิปส์เงินสดหน้าเวที</span>
-          </label>
-
-          <!-- ภาพ QR Code รับ Tips ของร้าน -->
           <div class="qr-tip-container">
             <img id="shop-qr-img"
                  class="qr-tip-img"
@@ -683,7 +668,16 @@
                   data-ja="QRコードをタップして拡大">แตะที่ภาพ QR Code เพื่อขยายใหญ่สำหรับสแกนโอน Tips</span>
           </div>
 
-          <!-- ช่องกรอกจำนวน Tips -->
+          <!-- ช่องติ๊กถูก ให้ทิปส์เงินสดหน้าเวที -->
+          <label class="cash-tip-label" for="cash-tip">
+            <input type="checkbox" id="cash-tip" class="cash-tip-checkbox">
+            <span class="material-symbols-outlined" style="font-size: 20px; color: #2e7d32;">payments</span>
+            <span class="lang-text"
+                  data-th="ให้ทิปส์เงินสดหน้าเวที"
+                  data-en="Tipping with cash at the stage"
+                  data-ja="ステージで現金チップを渡す">ให้ทิปส์เงินสดหน้าเวที</span>
+          </label>
+
           <div class="form-group">
             <label class="form-label" for="tip-amount">
               <span class="lang-text" data-th="จำนวน Tips ที่โอน (บาท)" data-en="Tip Amount (THB)" data-ja="チップ金額（バーツ）">จำนวน Tips ที่โอน (บาท)</span>
@@ -696,7 +690,6 @@
                    placeholder="เช่น 100 (ไม่ใส่ได้)">
           </div>
 
-          <!-- ช่องแนบสลิป -->
           <div class="form-group" style="margin-bottom: 0;">
             <label class="form-label">
               <span class="lang-text" data-th="แนบสลิปการโอน" data-en="Attach Transfer Slip" data-ja="振込明細を添付">แนบสลิปการโอน</span>
@@ -766,7 +759,6 @@
     </footer>
   </div>
 
-  <!-- Modal แจ้งเตือนก่อนกดยืนยันส่งคำขอเพลง -->
   <div id="confirm-request-modal" class="confirm-modal-backdrop" onclick="if (event.target === this) closeConfirmModal()">
     <div class="confirm-modal-card" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
       <div class="confirm-modal-icon">
@@ -793,7 +785,6 @@
     </div>
   </div>
 
-  <!-- Modal ขยาย QR Code -->
   <div id="qr-modal" class="img-modal" onclick="this.style.display='none'">
     <span class="img-modal-close">&times;</span>
     <img class="img-modal-content" id="qr-modal-img">
@@ -811,11 +802,6 @@
     let slipFileName = "";
     let isSubmitting = false;
     let lastSubmittedPayload = null;
-
-    // บังคับให้ช่องเลขโต๊ะกรอกได้เฉพาะตัวเลขเท่านั้น
-    document.getElementById('table-number').addEventListener('input', function() {
-      this.value = this.value.replace(/\D/g, '');
-    });
 
     function switchLanguage(lang) {
       localStorage.setItem('preferred_language', lang);
@@ -917,20 +903,23 @@
       e.preventDefault();
       if (isSubmitting) return;
 
-      const tableVal = document.getElementById('table-number').value.trim();
-      const tableNum = Number(tableVal);
-      if (!/^\d+$/.test(tableVal) || tableNum < 1 || tableNum > 130) {
-        const lang = localStorage.getItem('preferred_language') || 'th';
+      const tableInput = document.getElementById('table-number');
+      const rawTable = tableInput.value.replace(/\D/g, '');
+      const tableNum = parseInt(rawTable, 10);
+      const lang = localStorage.getItem('preferred_language') || 'th';
+
+      if (!rawTable || isNaN(tableNum) || tableNum < 1 || tableNum > 130) {
         const msg = lang === 'en'
           ? 'Please enter a valid table number between 1 and 130.'
           : lang === 'ja'
             ? 'テーブル番号は1〜130の数字で入力してください。'
             : 'กรุณากรอกเลขโต๊ะเป็นตัวเลข 1 - 130 เท่านั้นค่ะ';
         alert(msg);
-        document.getElementById('table-number').focus();
+        tableInput.focus();
         return;
       }
 
+      tableInput.value = String(tableNum);
       openConfirmModal();
     });
 
@@ -943,10 +932,10 @@
     function renderSuccessSummary(payload, lang) {
       if (!payload) return;
       const labels = {
-        th: { table: 'โต๊ะ', song: 'เพลง', artist: 'ศิลปิน', tip: 'Tips โอน', unit: 'บาท', cashLabel: 'ทิปส์เงินสด', cashVal: 'ให้ทิปส์หน้าเวที' },
-        en: { table: 'Table', song: 'Song', artist: 'Artist', tip: 'Transfer Tip', unit: 'THB', cashLabel: 'Cash Tip', cashVal: 'At the stage' },
-        ja: { table: 'テーブル', song: '曲名', artist: 'アーティスト', tip: '振込チップ', unit: 'バーツ', cashLabel: '現金チップ', cashVal: 'ステージにて' }
-      }[lang] || { table: 'โต๊ะ', song: 'เพลง', artist: 'ศิลปิน', tip: 'Tips โอน', unit: 'บาท', cashLabel: 'ทิปส์เงินสด', cashVal: 'ให้ทิปส์หน้าเวที' };
+        th: { table: 'โต๊ะ', song: 'เพลง', artist: 'ศิลปิน', tip: 'Tips', unit: 'บาท', cashTip: 'ทิปส์เงินสด', cashTipVal: 'ให้ทิปส์เงินสดหน้าเวที' },
+        en: { table: 'Table', song: 'Song', artist: 'Artist', tip: 'Tips', unit: 'THB', cashTip: 'Cash Tip', cashTipVal: 'Tipping with cash at the stage' },
+        ja: { table: 'テーブル', song: '曲名', artist: 'アーティスト', tip: 'チップ', unit: 'バーツ', cashTip: '現金チップ', cashTipVal: 'ステージで現金チップを渡す' }
+      }[lang] || { table: 'โต๊ะ', song: 'เพลง', artist: 'ศิลปิน', tip: 'Tips', unit: 'บาท', cashTip: 'ทิปส์เงินสด', cashTipVal: 'ให้ทิปส์เงินสดหน้าเวที' };
 
       const summaryEl = document.getElementById('success-summary');
       summaryEl.innerHTML = `
@@ -954,7 +943,7 @@
         <div><strong>${labels.song}:</strong> ${escapeHtml(payload.song_name)}</div>
         <div><strong>${labels.artist}:</strong> ${escapeHtml(payload.artist_name)}</div>
         ${payload.tip_amount ? `<div><strong>${labels.tip}:</strong> ${escapeHtml(payload.tip_amount)} ${labels.unit}</div>` : ''}
-        ${payload.cash_tip ? `<div><strong>${labels.cashLabel}:</strong> ${labels.cashVal}</div>` : ''}
+        ${payload.cash_tip ? `<div><strong>${labels.cashTip}:</strong> ${labels.cashTipVal}</div>` : ''}
       `;
     }
 
@@ -968,8 +957,10 @@
       btn.disabled = true;
       btn.innerHTML = `<span class="material-symbols-outlined spin">progress_activity</span> <span>${sendingText}</span>`;
 
+      const tableNum = String(parseInt(document.getElementById('table-number').value.replace(/\D/g, ''), 10));
+
       const payload = {
-        table_number: document.getElementById('table-number').value.trim(),
+        table_number: tableNum,
         song_name: document.getElementById('song-name').value.trim(),
         artist_name: document.getElementById('artist-name').value.trim(),
         youtube_link: document.getElementById('youtube-link').value.trim(),
