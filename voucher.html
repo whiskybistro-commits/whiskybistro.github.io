@@ -52,7 +52,6 @@
       overflow-x: hidden;
     }
 
-    /* พื้นหลังด้านบน */
     .bg-top-cover {
       position: absolute;
       top: 0;
@@ -97,7 +96,6 @@
       z-index: 1;
     }
 
-    /* ปุ่มกลับหน้าหลักมุมบนซ้าย */
     .btn-back-home {
       display: inline-flex;
       align-items: center;
@@ -122,7 +120,6 @@
       transform: translateY(-1px);
     }
 
-    /* แบนเนอร์หัวเว็บไซต์ */
     .header-banner {
       text-align: center;
       margin-bottom: 20px;
@@ -153,7 +150,6 @@
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
     }
 
-    /* กล่องแจ้งเตือนวันหมดอายุ e-Voucher */
     .expiry-notice-box {
       background: linear-gradient(135deg, #fffdf8 0%, #fff6e6 100%);
       border: 1px solid #ebd3a7;
@@ -187,7 +183,6 @@
       font-weight: 700;
     }
 
-    /* แท็บสลับโหมด: ตัดเงิน / ลงทะเบียน */
     .tab-switcher {
       display: flex;
       background: rgba(255, 255, 255, 0.7);
@@ -221,7 +216,6 @@
       box-shadow: 0 2px 8px rgba(45, 38, 33, 0.15);
     }
 
-    /* กล่องการ์ดหลัก */
     .voucher-card {
       background-color: var(--card-bg);
       border: 1px solid var(--border-color);
@@ -233,7 +227,6 @@
       text-align: center;
     }
 
-    /* ข้อมูลบัญชีผู้ใช้ LINE */
     .user-info-box {
       background-color: var(--bg-color);
       border: 1px dashed var(--border-color);
@@ -281,7 +274,6 @@
       text-overflow: ellipsis;
     }
 
-    /* ==================== กรอบแสดงแต้มสะสมคงเหลือ ==================== */
     .balance-display-box {
       background: linear-gradient(135deg, #2d2621 0%, #1a1512 100%);
       border-radius: 12px;
@@ -345,7 +337,6 @@
       margin-left: 2px;
     }
 
-    /* กลุ่มฟอร์มกรอกข้อมูล */
     .form-group {
       margin-bottom: 18px;
       text-align: left;
@@ -400,7 +391,6 @@
       pointer-events: none;
     }
 
-    /* กล่องความปลอดภัย Staff PIN */
     .staff-pin-box {
       background-color: #fff9f8;
       border: 1.5px dashed #e8c2bc;
@@ -440,7 +430,6 @@
       box-shadow: 0 0 0 3px rgba(186, 124, 114, 0.2);
     }
 
-    /* ปุ่มกดยืนยัน */
     .btn-submit {
       width: 100%;
       background-color: var(--primary-dark);
@@ -472,7 +461,6 @@
       transform: none;
     }
 
-    /* กล่องข้อความแจ้งเตือนสถานะ */
     #status {
       margin-top: 16px;
       font-size: 13px;
@@ -492,6 +480,10 @@
     .hidden {
       display: none !important;
     }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
   </style>
 </head>
 <body>
@@ -500,20 +492,17 @@
 
   <div class="container-layout">
     
-    <!-- ปุ่มกลับหน้าหลักที่มุมบนซ้าย -->
     <a href="index.html" class="btn-back-home">
       <span class="material-symbols-outlined" style="font-size: 16px;">arrow_back_ios_new</span>
       <span>หน้าหลัก</span>
     </a>
 
-    <!-- แบนเนอร์หัวเว็บไซต์ -->
     <header class="header-banner">
       <img src="https://drive.google.com/thumbnail?id=1_yovqJsbiPRpoa5Mnr6GL6nmUsHXEJmp&sz=w1000" alt="Whisky Bistro Logo" class="center-logo">
       <h1 class="brand-title">Whisky Bistro</h1>
       <p class="brand-subtitle">ระบบ e-Voucher & สมาชิกออนไลน์</p>
     </header>
 
-    <!-- แถบแจ้งเตือนวันหมดอายุ e-Voucher -->
     <div class="expiry-notice-box">
       <span class="material-symbols-outlined expiry-icon">schedule</span>
       <p class="expiry-text">
@@ -521,7 +510,6 @@
       </p>
     </div>
 
-    <!-- แท็บสลับโหมด -->
     <div class="tab-switcher">
       <button class="tab-btn active" id="tabRedeemBtn" onclick="switchMode('redeem')">
         <span class="material-symbols-outlined" style="font-size: 18px;">redeem</span>
@@ -533,10 +521,8 @@
       </button>
     </div>
 
-    <!-- การ์ดฟอร์ม -->
     <main class="voucher-card">
       
-      <!-- ข้อมูลผู้ใช้ LINE -->
       <div class="user-info-box">
         <img id="userAvatar" class="user-avatar" src="https://drive.google.com/thumbnail?id=1_yovqJsbiPRpoa5Mnr6GL6nmUsHXEJmp&sz=w200" alt="User">
         <div class="user-info-text">
@@ -545,7 +531,6 @@
         </div>
       </div>
 
-      <!-- 💳 กรอบแสดงแต้มสะสมคงเหลือ (ดึงตาม LINE User ID) -->
       <div class="balance-display-box">
         <div class="balance-label-group">
           <div class="balance-icon-wrap">
@@ -562,9 +547,8 @@
         </div>
       </div>
 
-      <!-- ==================== โหมดที่ 1: ตัดเงิน e-Voucher ==================== -->
+      <!-- โหมดที่ 1: ตัดเงิน e-Voucher -->
       <form id="formRedeem" onsubmit="event.preventDefault(); handleRedeem();">
-        
         <div class="form-group">
           <label class="form-label" for="amount">จำนวนเงินที่ต้องการหักชำระ (บาท)</label>
           <div class="input-wrapper">
@@ -573,13 +557,12 @@
           </div>
         </div>
 
-        <!-- กล่อง PIN หน้าร้าน -->
         <div class="staff-pin-box">
           <div class="staff-pin-header">
             <span class="material-symbols-outlined" style="font-size: 16px;">lock</span>
             <span>สำหรับพนักงานร้านเท่านั้น (Staff PIN 4 หลัก)</span>
           </div>
-          <input type="password" id="staffPin" class="pin-input" placeholder="••••" maxlength="4" pattern="[0-9]*" inputmode="numeric" required>
+          <input type="password" id="staffPin" class="pin-input" placeholder="••••" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" required>
         </div>
 
         <button type="submit" id="btnRedeem" class="btn-submit" disabled>
@@ -588,9 +571,8 @@
         </button>
       </form>
 
-      <!-- ==================== โหมดที่ 2: ลงทะเบียนครั้งแรก ==================== -->
+      <!-- โหมดที่ 2: ลงทะเบียนครั้งแรก -->
       <form id="formRegister" class="hidden" onsubmit="event.preventDefault(); handleRegister();">
-        
         <div class="form-group">
           <label class="form-label" for="regName">ชื่อ - นามสกุล หรือชื่อเล่น</label>
           <input type="text" id="regName" class="form-input" placeholder="เช่น คุณสมชาย (บอล)" required>
@@ -598,7 +580,7 @@
 
         <div class="form-group">
           <label class="form-label" for="regPhone">เบอร์โทรศัพท์ติดต่อ</label>
-          <input type="tel" id="regPhone" class="form-input" placeholder="08X-XXX-XXXX" maxlength="10" required>
+          <input type="tel" id="regPhone" class="form-input" placeholder="0812345678" maxlength="13" inputmode="tel" required>
         </div>
 
         <button type="submit" id="btnRegister" class="btn-submit" disabled>
@@ -607,7 +589,6 @@
         </button>
       </form>
 
-      <!-- สถานะแจ้งเตือนผลลัพธ์ -->
       <div id="status"></div>
     </main>
 
@@ -618,18 +599,15 @@
   </div>
 
   <script>
-    // ================== ส่วนตั้งค่าระบบ ==================
     const LIFF_ID = '2011218088-hNdT2Acj';
     const N8N_WEBHOOK_URL = 'https://n8n.srv1711182.hstgr.cloud/webhook/whisky-evoucher';
-
-    // 🔑 รายการรหัส PIN พนักงานร้าน (รองรับ 4749, 1024, 9325)
-    const STORE_STAFF_PINS = ['4749', '1024', '9325']; 
 
     let currentUserId = '';
     let currentDisplayName = '';
     let currentPictureUrl = '';
+    let currentBalance = 0;
+    let isMemberRegistered = false;
 
-    // เริ่มต้นระบบ LINE LIFF
     async function initLiff() {
       try {
         await liff.init({ liffId: LIFF_ID });
@@ -641,19 +619,16 @@
           currentDisplayName = profile.displayName || 'ลูกค้าทั่วไป';
           currentPictureUrl = profile.pictureUrl || '';
 
-          // แสดงข้อมูลบนหน้าเว็บ
           document.getElementById('userDisplayName').innerText = currentDisplayName;
           document.getElementById('userId').innerText = `ID: ${currentUserId}`;
           if (currentPictureUrl) {
             document.getElementById('userAvatar').src = currentPictureUrl;
           }
 
-          // ปลดล็อกปุ่มกด
           document.getElementById('btnRedeem').disabled = false;
           document.getElementById('btnRegister').disabled = false;
 
-          // 🔄 ดึงข้อมูลแต้มสะสมคงเหลือทันที
-          loadMemberBalance(currentUserId);
+          await loadMemberBalance(currentUserId);
         }
       } catch (error) {
         console.error('LIFF Init Error:', error);
@@ -661,7 +636,6 @@
       }
     }
 
-    // 🔍 ฟังก์ชันดึงยอดแต้มสะสมจากระบบ
     async function loadMemberBalance(userId) {
       const valEl = document.getElementById('userBalanceVal');
       const subEl = document.getElementById('balanceStatusSub');
@@ -678,15 +652,17 @@
 
         if (response.ok) {
           const data = await response.json();
-          if (data.isRegistered) {
-            valEl.innerText = Number(data.balance).toLocaleString('th-TH');
+          isMemberRegistered = Boolean(data.isRegistered);
+          currentBalance = Number(data.balance) || 0;
+
+          if (isMemberRegistered) {
+            valEl.innerText = currentBalance.toLocaleString('th-TH');
             valEl.style.color = '#2ecc71';
             subEl.innerText = `สมาชิก: คุณ ${data.customerName || currentDisplayName}`;
           } else {
             valEl.innerText = '0';
             valEl.style.color = '#e5b382';
             subEl.innerText = 'ยังไม่ได้ลงทะเบียนสมาชิก';
-            // สลับไปแท็บลงทะเบียนให้อัตโนมัติถ้ายังไม่เคยลงทะเบียน
             switchMode('register');
           }
         } else {
@@ -700,7 +676,6 @@
       }
     }
 
-    // ฟังก์ชันสลับแท็บ
     function switchMode(mode) {
       document.getElementById('status').innerText = '';
       if (mode === 'redeem') {
@@ -716,28 +691,36 @@
       }
     }
 
-    // ฟังก์ชันช่วยแสดงสถานะ
     function showStatus(text, color) {
       const statusDiv = document.getElementById('status');
       statusDiv.innerHTML = text;
       statusDiv.style.color = color;
     }
 
-    // 1. ฟังก์ชันส่งข้อมูลตัดเงิน (Redeem)
+    // 1. ตัดเงิน e-Voucher (ตรวจสอบ PIN ฝั่ง n8n ปลอดภัยกว่า ไม่ฝัง PIN ใน HTML)
     async function handleRedeem() {
       const amount = parseFloat(document.getElementById('amount').value);
-      const staffPin = document.getElementById('staffPin').value;
+      const staffPin = document.getElementById('staffPin').value.trim();
       const btn = document.getElementById('btnRedeem');
+
+      if (!isMemberRegistered) {
+        alert('ลูกค้ายังไม่ได้ลงทะเบียนสมาชิก กรุณาลงทะเบียนก่อนทำรายการค่ะ');
+        switchMode('register');
+        return;
+      }
 
       if (!amount || amount <= 0) {
         alert('กรุณาระบุจำนวนเงินที่ถูกต้อง');
         return;
       }
 
-      // ตรวจสอบว่า PIN ที่กรอก ตรงกับรหัสใดรหัสหนึ่งใน STORE_STAFF_PINS หรือไม่
-      if (!STORE_STAFF_PINS.includes(staffPin)) {
-        alert('❌ รหัส PIN พนักงานไม่ถูกต้อง! กรุณาให้พนักงานร้านเป็นผู้กดทำรายการ');
-        document.getElementById('staffPin').value = '';
+      if (amount > currentBalance) {
+        alert(`⚠️ แต้มสะสมคงเหลือไม่เพียงพอ (คงเหลือ ${currentBalance.toLocaleString('th-TH')} บาท)`);
+        return;
+      }
+
+      if (!/^\d{4}$/.test(staffPin)) {
+        alert('กรุณากรอกรหัส PIN พนักงาน 4 หลัก');
         document.getElementById('staffPin').focus();
         return;
       }
@@ -760,33 +743,48 @@
           })
         });
 
-        if (response.ok) {
+        const resData = await response.json().catch(() => ({}));
+
+        if (response.ok && resData.status !== 'error') {
           showStatus('✅ ตัดยอดสำเร็จเรียบร้อย! ข้อมูลอัปเดตลงระบบแล้ว', '#27523f');
           document.getElementById('amount').value = '';
           document.getElementById('staffPin').value = '';
           btn.innerHTML = `<span class="material-symbols-outlined" style="font-size:18px;">check_circle</span> <span>ทำรายการเสร็จสิ้น</span>`;
           
-          // โหลดแต้มใหม่มาแสดงทันที
-          loadMemberBalance(currentUserId);
+          await loadMemberBalance(currentUserId);
 
           setTimeout(() => { 
-            if (liff.isInClient()) liff.closeWindow(); 
+            if (liff.isInClient()) {
+              liff.closeWindow(); 
+            } else {
+              btn.disabled = false;
+              btn.innerHTML = `<span class="material-symbols-outlined" style="font-size: 18px;">verified_user</span> <span>ยืนยันการตัดเงิน (โดยพนักงาน)</span>`;
+            }
           }, 2500);
         } else {
-          throw new Error('Network error');
+          if (resData.message === 'Invalid Staff PIN') {
+            alert('❌ รหัส PIN พนักงานไม่ถูกต้อง! กรุณาให้พนักงานร้านเป็นผู้กดทำรายการ');
+            document.getElementById('staffPin').value = '';
+            document.getElementById('staffPin').focus();
+            showStatus('❌ รหัส PIN พนักงานไม่ถูกต้อง', '#c0392b');
+          } else {
+            showStatus(`❌ ทำรายการไม่สำเร็จ: ${resData.message || 'กรุณาลองใหม่อีกครั้ง'}`, '#c0392b');
+          }
+          btn.disabled = false;
+          btn.innerHTML = `<span class="material-symbols-outlined" style="font-size: 18px;">verified_user</span> <span>ยืนยันการตัดเงิน (โดยพนักงาน)</span>`;
         }
       } catch (err) {
         console.error(err);
         showStatus('❌ ไม่สามารถเชื่อมต่อกับระบบได้ กรุณาลองใหม่อีกครั้ง', '#c0392b');
         btn.disabled = false;
-        btn.innerHTML = `<span class="material-symbols-outlined" style="font-size:18px;">verified_user</span> <span>ยืนยันการตัดเงิน (โดยพนักงาน)</span>`;
+        btn.innerHTML = `<span class="material-symbols-outlined" style="font-size: 18px;">verified_user</span> <span>ยืนยันการตัดเงิน (โดยพนักงาน)</span>`;
       }
     }
 
-    // 2. ฟังก์ชันลงทะเบียนครั้งแรก (Register)
+    // 2. ลงทะเบียนครั้งแรก
     async function handleRegister() {
       const regName = document.getElementById('regName').value.trim();
-      let rawPhone = document.getElementById('regPhone').value.trim();
+      const rawPhone = document.getElementById('regPhone').value.trim();
       const btn = document.getElementById('btnRegister');
 
       let regPhone = rawPhone.replace(/\D/g, '');
@@ -818,30 +816,38 @@
           })
         });
 
-        if (response.ok) {
+        const resData = await response.json().catch(() => ({}));
+
+        if (response.ok && resData.status !== 'error') {
           showStatus('🎉 ลงทะเบียนรับสิทธิ์สำเร็จ! ข้อมูลถูกบันทึกเรียบร้อย', '#27523f');
           document.getElementById('regName').value = '';
           document.getElementById('regPhone').value = '';
           btn.innerHTML = `<span class="material-symbols-outlined" style="font-size:18px;">check_circle</span> <span>ลงทะเบียนเรียบร้อย</span>`;
           
-          // โหลดแต้มใหม่มาแสดงทันที
-          loadMemberBalance(currentUserId);
+          await loadMemberBalance(currentUserId);
 
           setTimeout(() => { 
-            if (liff.isInClient()) liff.closeWindow(); 
+            if (liff.isInClient()) {
+              liff.closeWindow(); 
+            } else {
+              switchMode('redeem');
+              btn.disabled = false;
+              btn.innerHTML = `<span class="material-symbols-outlined" style="font-size: 18px;">how_to_reg</span> <span>บันทึกข้อมูลรับสิทธิ์ e-Voucher</span>`;
+            }
           }, 2500);
         } else {
-          throw new Error('Network error');
+          showStatus(`❌ ลงทะเบียนไม่สำเร็จ: ${resData.message || 'กรุณาลองใหม่อีกครั้ง'}`, '#c0392b');
+          btn.disabled = false;
+          btn.innerHTML = `<span class="material-symbols-outlined" style="font-size: 18px;">how_to_reg</span> <span>บันทึกข้อมูลรับสิทธิ์ e-Voucher</span>`;
         }
       } catch (err) {
         console.error(err);
         showStatus('❌ เกิดข้อผิดพลาดในการลงทะเบียน กรุณาลองใหม่อีกครั้ง', '#c0392b');
         btn.disabled = false;
-        btn.innerHTML = `<span class="material-symbols-outlined" style="font-size:18px;">how_to_reg</span> <span>บันทึกข้อมูลรับสิทธิ์ e-Voucher</span>`;
+        btn.innerHTML = `<span class="material-symbols-outlined" style="font-size: 18px;">how_to_reg</span> <span>บันทึกข้อมูลรับสิทธิ์ e-Voucher</span>`;
       }
     }
 
-    // เริ่มทำงานเมื่อโหลดหน้าเว็บ
     initLiff();
   </script>
 
