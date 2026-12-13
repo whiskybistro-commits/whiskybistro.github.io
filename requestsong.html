@@ -234,6 +234,41 @@
       color: var(--primary-dark);
       margin-bottom: 12px;
     }
+
+    .cash-tip-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      margin-bottom: 0;
+      background-color: #ffffff;
+      border: 1.5px solid #d8cfc4;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .cash-tip-label:has(input:checked) {
+      background-color: #edf7f0;
+      border-color: #2e7d32;
+      color: #1b5e20;
+    }
+    .cash-tip-checkbox {
+      width: 20px;
+      height: 20px;
+      accent-color: #2e7d32;
+      cursor: pointer;
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    .transfer-tip-section {
+      margin-top: 16px;
+    }
+
     .qr-tip-container {
       display: flex;
       flex-direction: column;
@@ -261,36 +296,6 @@
       color: #7d7368;
       margin-top: 6px;
       font-weight: 600;
-    }
-
-    .cash-tip-label {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      background-color: #ffffff;
-      border: 1.5px solid #d8cfc4;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--primary-dark);
-      transition: all 0.15s ease;
-      user-select: none;
-    }
-    .cash-tip-label:has(input:checked) {
-      background-color: #edf7f0;
-      border-color: #2e7d32;
-      color: #1b5e20;
-    }
-    .cash-tip-checkbox {
-      width: 20px;
-      height: 20px;
-      accent-color: #2e7d32;
-      cursor: pointer;
-      margin: 0;
-      flex-shrink: 0;
     }
 
     .file-upload-label {
@@ -654,21 +659,9 @@
             <span class="lang-text" data-th="มอบ Tips เป็นกำลังใจให้นักดนตรี (ถ้ามี)" data-en="Tip the Band (Optional)" data-ja="バンドへのチップ（任意）">มอบ Tips เป็นกำลังใจให้นักดนตรี (ถ้ามี)</span>
           </div>
 
-          <div class="qr-tip-container">
-            <img id="shop-qr-img"
-                 class="qr-tip-img"
-                 src="https://drive.google.com/thumbnail?id=1kQK1hVMq7VSus1oaAMeptBsvoCNStHs7&sz=w800"
-                 alt="QR Code รับ Tips ร้าน Whisky Bistro"
-                 onclick="openQrModal(this.src)">
-            <span class="qr-tip-hint lang-text"
-                  data-th="แตะที่ภาพ QR Code เพื่อขยายใหญ่สำหรับสแกนโอน Tips"
-                  data-en="Tap QR Code to enlarge for tipping"
-                  data-ja="QRコードをタップして拡大">แตะที่ภาพ QR Code เพื่อขยายใหญ่สำหรับสแกนโอน Tips</span>
-          </div>
-
           <!-- ช่องติ๊กถูก ให้ทิปส์เงินสดหน้าเวที -->
           <label class="cash-tip-label" for="cash-tip">
-            <input type="checkbox" id="cash-tip" class="cash-tip-checkbox">
+            <input type="checkbox" id="cash-tip" class="cash-tip-checkbox" onchange="toggleCashTipFields()">
             <span class="material-symbols-outlined" style="font-size: 20px; color: #2e7d32;">payments</span>
             <span class="lang-text"
                   data-th="ให้ทิปส์เงินสดหน้าเวที"
@@ -676,35 +669,50 @@
                   data-ja="ステージで現金チップを渡す">ให้ทิปส์เงินสดหน้าเวที</span>
           </label>
 
-          <div class="form-group">
-            <label class="form-label" for="tip-amount">
-              <span class="lang-text" data-th="จำนวน Tips ที่โอน (บาท)" data-en="Tip Amount (THB)" data-ja="チップ金額（バーツ）">จำนวน Tips ที่โอน (บาท)</span>
-              <span class="optional-tag lang-text" data-th="(ถ้ามี)" data-en="(Optional)" data-ja="(任意)">(ถ้ามี)</span>
-            </label>
-            <input type="number" id="tip-amount" class="form-input" min="0" step="1" inputmode="numeric"
-                   data-ph-th="เช่น 100 (ไม่ใส่ได้)"
-                   data-ph-en="e.g., 100 (optional)"
-                   data-ph-ja="例：100（任意）"
-                   placeholder="เช่น 100 (ไม่ใส่ได้)">
-          </div>
+          <!-- ส่วนโอนเงิน (ซ่อนและปิดการใช้งานเมื่อติ๊กให้ทิปส์เงินสด) -->
+          <div id="transfer-tip-section" class="transfer-tip-section">
+            <div class="qr-tip-container">
+              <img id="shop-qr-img"
+                   class="qr-tip-img"
+                   src="https://drive.google.com/thumbnail?id=1kQK1hVMq7VSus1oaAMeptBsvoCNStHs7&sz=w800"
+                   alt="QR Code รับ Tips ร้าน Whisky Bistro"
+                   onclick="openQrModal(this.src)">
+              <span class="qr-tip-hint lang-text"
+                    data-th="แตะที่ภาพ QR Code เพื่อขยายใหญ่สำหรับสแกนโอน Tips"
+                    data-en="Tap QR Code to enlarge for tipping"
+                    data-ja="QRコードをタップして拡大">แตะที่ภาพ QR Code เพื่อขยายใหญ่สำหรับสแกนโอน Tips</span>
+            </div>
 
-          <div class="form-group" style="margin-bottom: 0;">
-            <label class="form-label">
-              <span class="lang-text" data-th="แนบสลิปการโอน" data-en="Attach Transfer Slip" data-ja="振込明細を添付">แนบสลิปการโอน</span>
-              <span class="optional-tag lang-text" data-th="(ถ้ามี)" data-en="(Optional)" data-ja="(任意)">(ถ้ามี)</span>
-            </label>
-            <input type="file" id="slip-file" accept="image/*" style="display: none;">
-            <label for="slip-file" class="file-upload-label" id="slip-upload-label">
-              <span class="material-symbols-outlined" style="font-size: 28px; color: var(--accent-color);">add_photo_alternate</span>
-              <span class="lang-text" data-th="คลิกเพื่อเลือกรูปภาพสลิป" data-en="Click to select slip image" data-ja="クリックして明細画像を選択">คลิกเพื่อเลือกรูปภาพสลิป</span>
-            </label>
+            <div class="form-group">
+              <label class="form-label" for="tip-amount">
+                <span class="lang-text" data-th="จำนวน Tips ที่โอน (บาท)" data-en="Tip Amount (THB)" data-ja="チップ金額（バーツ）">จำนวน Tips ที่โอน (บาท)</span>
+                <span class="optional-tag lang-text" data-th="(ถ้ามี)" data-en="(Optional)" data-ja="(任意)">(ถ้ามี)</span>
+              </label>
+              <input type="number" id="tip-amount" class="form-input" min="0" step="1" inputmode="numeric"
+                     data-ph-th="เช่น 100 (ไม่ใส่ได้)"
+                     data-ph-en="e.g., 100 (optional)"
+                     data-ph-ja="例：100（任意）"
+                     placeholder="เช่น 100 (ไม่ใส่ได้)">
+            </div>
 
-            <div class="slip-preview-wrapper" id="slip-preview-wrapper">
-              <img id="slip-preview-img" class="slip-preview-img" src="" alt="Slip Preview">
-              <div>
-                <button type="button" class="remove-slip-btn" onclick="clearSlip()">
-                  <span class="lang-text" data-th="ลบรูปสลิป" data-en="Remove Slip" data-ja="画像を削除">ลบรูปสลิป</span>
-                </button>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label">
+                <span class="lang-text" data-th="แนบสลิปการโอน" data-en="Attach Transfer Slip" data-ja="振込明細を添付">แนบสลิปการโอน</span>
+                <span class="optional-tag lang-text" data-th="(ถ้ามี)" data-en="(Optional)" data-ja="(任意)">(ถ้ามี)</span>
+              </label>
+              <input type="file" id="slip-file" accept="image/*" style="display: none;">
+              <label for="slip-file" class="file-upload-label" id="slip-upload-label">
+                <span class="material-symbols-outlined" style="font-size: 28px; color: var(--accent-color);">add_photo_alternate</span>
+                <span class="lang-text" data-th="คลิกเพื่อเลือกรูปภาพสลิป" data-en="Click to select slip image" data-ja="クリックして明細画像を選択">คลิกเพื่อเลือกรูปภาพสลิป</span>
+              </label>
+
+              <div class="slip-preview-wrapper" id="slip-preview-wrapper">
+                <img id="slip-preview-img" class="slip-preview-img" src="" alt="Slip Preview">
+                <div>
+                  <button type="button" class="remove-slip-btn" onclick="clearSlip()">
+                    <span class="lang-text" data-th="ลบรูปสลิป" data-en="Remove Slip" data-ja="画像を削除">ลบรูปสลิป</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -801,7 +809,6 @@
     let isSubmitting = false;
     let lastSubmittedPayload = null;
 
-    // สร้างตัวเลือกเลขโต๊ะ 1 - 130 ตามภาษาที่เลือก
     function populateTableOptions(lang) {
       const selectEl = document.getElementById('table-number');
       const currentVal = selectEl.value;
@@ -825,6 +832,25 @@
       selectEl.innerHTML = html;
       if (currentVal) {
         selectEl.value = currentVal;
+      }
+    }
+
+    function toggleCashTipFields() {
+      const isCash = document.getElementById('cash-tip').checked;
+      const transferSection = document.getElementById('transfer-tip-section');
+      const tipAmountEl = document.getElementById('tip-amount');
+      const slipFileEl = document.getElementById('slip-file');
+
+      if (isCash) {
+        transferSection.style.display = 'none';
+        tipAmountEl.disabled = true;
+        slipFileEl.disabled = true;
+        tipAmountEl.value = '';
+        clearSlip();
+      } else {
+        transferSection.style.display = 'block';
+        tipAmountEl.disabled = false;
+        slipFileEl.disabled = false;
       }
     }
 
@@ -863,6 +889,7 @@
     }
 
     document.getElementById('slip-file').addEventListener('change', function(e) {
+      if (document.getElementById('cash-tip').checked) return;
       const file = e.target.files[0];
       if (!file) return;
 
@@ -981,16 +1008,18 @@
       btn.disabled = true;
       btn.innerHTML = `<span class="material-symbols-outlined spin">progress_activity</span> <span>${sendingText}</span>`;
 
+      const isCashTip = document.getElementById('cash-tip').checked;
+
       const payload = {
         table_number: document.getElementById('table-number').value,
         song_name: document.getElementById('song-name').value.trim(),
         artist_name: document.getElementById('artist-name').value.trim(),
         youtube_link: document.getElementById('youtube-link').value.trim(),
-        tip_amount: document.getElementById('tip-amount').value.trim(),
-        cash_tip: document.getElementById('cash-tip').checked,
-        slip_base64: compressedSlipBase64,
-        slip_mime_type: slipMimeType,
-        slip_file_name: slipFileName
+        tip_amount: isCashTip ? '' : document.getElementById('tip-amount').value.trim(),
+        cash_tip: isCashTip,
+        slip_base64: isCashTip ? '' : compressedSlipBase64,
+        slip_mime_type: isCashTip ? '' : slipMimeType,
+        slip_file_name: isCashTip ? '' : slipFileName
       };
 
       try {
@@ -1029,6 +1058,7 @@
       document.getElementById('song-request-form').reset();
       document.getElementById('table-number').value = '';
       clearSlip();
+      toggleCashTipFields();
       document.getElementById('success-state').style.display = 'none';
       document.getElementById('song-request-form').style.display = 'block';
     }
@@ -1049,6 +1079,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       const savedLang = localStorage.getItem('preferred_language') || 'th';
       switchLanguage(savedLang);
+      toggleCashTipFields();
     });
   </script>
 </body>
