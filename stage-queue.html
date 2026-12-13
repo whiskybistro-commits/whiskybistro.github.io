@@ -13,14 +13,54 @@
   <style>
     :root {
       --bg-page: #f5f2ed;
+      --header-bg: rgba(255, 255, 255, 0.96);
       --surface: #ffffff;
       --surface-soft: #faf7f2;
+      --surface-muted: #f3f0eb;
       --border: #e6dfd5;
       --text-main: #2d2621;
+      --text-title: #111827;
       --text-sub: #7a7065;
       --accent: #ba7c72;
+      --pill-bg: #2d2621;
+      --pill-text: #ffffff;
+      --pill-border: #2d2621;
+      --tab-active-bg: #2d2621;
+      --tab-active-text: #ffffff;
+      --badge-inactive-bg: #e8e0d5;
+      --tip-bg: #ecfdf5;
+      --tip-border: #a7f3d0;
+      --tip-text: #047857;
+      --cash-bg: #fffbeb;
+      --cash-border: #fde68a;
+      --cash-text: #b45309;
       --green: #16a34a;
       --red: #dc2626;
+    }
+
+    body.dark-mode {
+      --bg-page: #120f0d;
+      --header-bg: rgba(18, 15, 13, 0.94);
+      --surface: #1d1815;
+      --surface-soft: #27211d;
+      --surface-muted: #27211d;
+      --border: #3a302a;
+      --text-main: #f5f2ed;
+      --text-title: #ffffff;
+      --text-sub: #a89d91;
+      --accent: #e5b382;
+      --pill-bg: #2f2722;
+      --pill-text: #e5b382;
+      --pill-border: #4c3e35;
+      --tab-active-bg: #e5b382;
+      --tab-active-text: #1a1410;
+      --badge-inactive-bg: #2f2722;
+      --tip-bg: rgba(34, 197, 94, 0.14);
+      --tip-border: rgba(34, 197, 94, 0.45);
+      --tip-text: #4ade80;
+      --cash-bg: rgba(245, 158, 11, 0.15);
+      --cash-border: rgba(245, 158, 11, 0.45);
+      --cash-text: #fbbf24;
     }
 
     * { box-sizing: border-box; }
@@ -35,6 +75,7 @@
       background-color: var(--bg-page);
       color: var(--text-main);
       min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .material-symbols-outlined {
@@ -51,11 +92,11 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.96);
+      background: var(--header-bg);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
-      box-shadow: 0 2px 10px rgba(45, 38, 33, 0.05);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
     }
 
     .header-inner {
@@ -88,7 +129,7 @@
       margin: 0;
       font-size: 18px;
       font-weight: 900;
-      color: var(--text-main);
+      color: var(--text-title);
       line-height: 1.2;
     }
 
@@ -111,14 +152,15 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .icon-btn {
-      background: #ffffff;
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text-main);
-      padding: 8px 12px;
+      padding: 7px 11px;
       border-radius: 10px;
       font-size: 12px;
       font-weight: 700;
@@ -134,9 +176,9 @@
     }
 
     .icon-btn.active {
-      background: var(--text-main);
-      border-color: var(--text-main);
-      color: #ffffff;
+      background: var(--tab-active-bg);
+      border-color: var(--tab-active-bg);
+      color: var(--tab-active-text);
     }
 
     /* แถบค้นหา + ตัวกรอง */
@@ -172,8 +214,8 @@
     }
 
     .tab-btn.active {
-      background: var(--text-main);
-      color: #ffffff;
+      background: var(--tab-active-bg);
+      color: var(--tab-active-text);
     }
 
     .badge-count {
@@ -184,15 +226,19 @@
       font-weight: 900;
     }
 
+    body.dark-mode .tab-btn.active .badge-count {
+      background: rgba(0, 0, 0, 0.25);
+    }
+
     .tab-btn:not(.active) .badge-count {
-      background: #e8e0d5;
+      background: var(--badge-inactive-bg);
       color: var(--text-main);
     }
 
     .search-input {
       flex: 1;
       min-width: 180px;
-      background: #ffffff;
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text-main);
       padding: 9px 12px;
@@ -206,7 +252,7 @@
     }
 
     .filter-select {
-      background: #ffffff;
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text-main);
       padding: 8px 10px;
@@ -236,9 +282,9 @@
       }
     }
 
-    /* การ์ดสีขาวล้วน */
+    /* การ์ดเพลง */
     .song-card {
-      background: #ffffff;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 16px;
@@ -246,8 +292,8 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      box-shadow: 0 4px 14px rgba(45, 38, 33, 0.05);
-      transition: transform 0.15s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      transition: transform 0.15s ease, background-color 0.2s ease;
     }
 
     .song-card.is-played {
@@ -262,8 +308,9 @@
     }
 
     .table-pill {
-      background: var(--text-main);
-      color: #ffffff;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--pill-text);
       padding: 4px 12px;
       border-radius: 20px;
       font-size: 13px;
@@ -294,7 +341,7 @@
       margin: 0;
       font-size: 20px;
       font-weight: 900;
-      color: #111827;
+      color: var(--text-title);
       line-height: 1.3;
       word-break: break-word;
     }
@@ -309,21 +356,40 @@
       gap: 4px;
     }
 
+    .tip-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
     .tip-pill {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      margin-top: 8px;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #047857;
+      background: var(--tip-bg);
+      border: 1px solid var(--tip-border);
+      color: var(--tip-text);
       padding: 4px 10px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: 800;
     }
 
-    /* ภาพสลิปขนาดย่อ (แสดงเฉพาะเมื่อมีสลิป) */
+    .cash-tip-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--cash-bg);
+      border: 1px solid var(--cash-border);
+      color: var(--cash-text);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* ภาพสลิปขนาดย่อ */
     .slip-thumb-wrap {
       position: relative;
       width: 72px;
@@ -331,8 +397,8 @@
       flex-shrink: 0;
       border-radius: 10px;
       overflow: hidden;
-      border: 1.5px solid #d6cfc7;
-      background: #ffffff;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
       cursor: zoom-in;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
       transition: transform 0.15s ease;
@@ -408,7 +474,7 @@
     }
 
     .btn-yt.search-mode {
-      background: #f3f0eb;
+      background: var(--surface-muted);
       border: 1px solid var(--border);
       color: var(--text-main);
     }
@@ -435,7 +501,7 @@
     }
 
     .btn-play-toggle.undo {
-      background: #f3f0eb;
+      background: var(--surface-muted);
       border: 1px solid var(--border);
       color: var(--text-sub);
     }
@@ -449,7 +515,7 @@
       text-align: center;
       padding: 60px 20px;
       color: var(--text-sub);
-      background: #ffffff;
+      background: var(--surface);
       border: 1px dashed var(--border);
       border-radius: 16px;
     }
@@ -550,6 +616,10 @@
         </div>
 
         <div class="header-actions">
+          <button type="button" class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()">
+            <span class="material-symbols-outlined" style="font-size: 17px;">dark_mode</span>
+            <span>Dark</span>
+          </button>
           <button type="button" class="icon-btn" id="soundToggleBtn" onclick="toggleSound()">
             <span class="material-symbols-outlined" style="font-size: 17px;">notifications_off</span>
             <span>เสียงเตือน: ปิด</span>
@@ -620,6 +690,24 @@
     let isFetching = false;
     let refreshTimer = null;
 
+    // ระบบสลับ Dark / Light Mode
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.body.classList.toggle('dark-mode', isDark);
+      const btn = document.getElementById('themeToggleBtn');
+      if (isDark) {
+        btn.innerHTML = `<span class="material-symbols-outlined" style="font-size: 17px; color: #e5b382;">light_mode</span><span>Light</span>`;
+      } else {
+        btn.innerHTML = `<span class="material-symbols-outlined" style="font-size: 17px;">dark_mode</span><span>Dark</span>`;
+      }
+    }
+
+    function toggleTheme() {
+      const nextTheme = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+      localStorage.setItem('stage_queue_theme', nextTheme);
+      applyTheme(nextTheme);
+    }
+
     function parseThaiTimestamp(ts) {
       const m = String(ts || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})[,\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?/);
       if (!m) return 0;
@@ -633,7 +721,6 @@
       return Date.UTC(year, month, day, hour - 7, min, sec);
     }
 
-    // คืนค่าวันที่ตามเวลาไทยในรูปแบบ DD/MM/YYYY (พ.ศ.) เช่น "13/12/2569"
     function getThaiDateKey(tsMs) {
       if (!tsMs) return '';
       const d = new Date(tsMs + (7 * 60 * 60 * 1000));
@@ -643,13 +730,11 @@
       return `${day}/${month}/${beYear}`;
     }
 
-    // สร้างตัวเลือกย้อนหลัง 7 วันล่าสุดใน <select id="timeFilter">
     function updateTimeFilterOptions() {
       const selectEl = document.getElementById('timeFilter');
       const prevVal = selectEl.value || 'tonight';
       const thaiDays = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
 
-      // นับจำนวนเพลงในแต่ละวัน
       const countsByDate = {};
       allSongs.forEach(s => {
         if (s.dateKey) {
@@ -685,7 +770,6 @@
 
       selectEl.innerHTML = html;
 
-      // คงค่าเดิมที่ผู้ใช้เลือกไว้ (ถ้ายังมีในรายการ)
       const hasPrev = Array.from(selectEl.options).some(opt => opt.value === prevVal);
       selectEl.value = hasPrev ? prevVal : 'tonight';
     }
@@ -918,8 +1002,8 @@
           : '';
         container.innerHTML = `
           <div class="empty-state" style="grid-column: 1 / -1;">
-            <span class="material-symbols-outlined" style="font-size: 46px; color: #b8afa4; margin-bottom: 8px;">queue_music</span>
-            <div style="font-size: 16px; font-weight: 800; color: var(--text-main);">ไม่มีรายการเพลงในหมวดนี้</div>
+            <span class="material-symbols-outlined" style="font-size: 46px; color: var(--text-sub); margin-bottom: 8px;">queue_music</span>
+            <div style="font-size: 16px; font-weight: 800; color: var(--text-title);">ไม่มีรายการเพลงในหมวดนี้</div>
             <div style="font-size: 13px; margin-top: 4px;">รายการใหม่จะอัปเดตอัตโนมัติทุก 15 วินาที</div>
             ${showAllBtnHtml}
           </div>
@@ -931,10 +1015,19 @@
         const yt = getSafeYoutubeUrl(song.youtubeLink, song.songName, song.artistName);
         const slip = getSlipImageUrls(song.slipUrl);
         const hasTip = song.tipAmount > 0;
+        const hasCashTip = Boolean(song.cashTip);
 
-        const tipHtml = hasTip
-          ? `<div class="tip-pill">💸 ทิปส์ ${song.tipAmount.toLocaleString('en-US')} ฿</div>`
-          : '';
+        let tipsHtml = '';
+        if (hasTip || hasCashTip) {
+          tipsHtml = `<div class="tip-pills-row">`;
+          if (hasTip) {
+            tipsHtml += `<div class="tip-pill">💸 ทิปส์โอน ${song.tipAmount.toLocaleString('en-US')} ฿</div>`;
+          }
+          if (hasCashTip) {
+            tipsHtml += `<div class="cash-tip-pill">💵 ทิปส์เงินสดหน้าเวที</div>`;
+          }
+          tipsHtml += `</div>`;
+        }
 
         const slipThumbHtml = slip
           ? `
@@ -977,7 +1070,7 @@
                     <span class="material-symbols-outlined" style="font-size: 16px; color: var(--accent);">mic</span>
                     <span>${escapeHtml(song.artistName)}</span>
                   </p>
-                  ${tipHtml}
+                  ${tipsHtml}
                 </div>
                 ${slipThumbHtml}
               </div>
@@ -985,8 +1078,8 @@
 
             <div class="card-actions">
               <a href="${escapeHtml(yt.url)}" target="_blank" rel="noopener noreferrer" class="btn-yt ${yt.isDirect ? '' : 'search-mode'}">
-                <span class="material-symbols-outlined" style="font-size: 17px;">${yt.isDirect ? 'play_arrow' : 'search'}</span>
-                <span>${yt.isDirect ? 'เปิด YouTube' : 'ค้นหาเพลง'}</span>
+                <span class="material-symbols-outlined" style="font-size: 17px;">${yt.isDirect ? 'play_arrow' : 'smart_display'}</span>
+                <span>${yt.isDirect ? 'เปิด YouTube' : 'เปิดใน Youtube'}</span>
               </a>
               <button type="button"
                       class="btn-play-toggle ${song.isPlayed ? 'undo' : ''}"
@@ -1005,6 +1098,8 @@
     });
 
     document.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem('stage_queue_theme') || 'light';
+      applyTheme(savedTheme);
       fetchQueue();
       refreshTimer = setInterval(() => fetchQueue(false), REFRESH_INTERVAL_MS);
     });
